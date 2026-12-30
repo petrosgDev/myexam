@@ -1,0 +1,36 @@
+import type { Request, Response, NextFunction } from 'express';
+import type { ZodSchema } from 'zod';
+import { BadRequest } from '../lib/errors.js';
+
+export function validateBody<T>(schema: ZodSchema<T>) {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    const result = schema.safeParse(req.body);
+    if (!result.success) {
+      next(
+        BadRequest('Validation failed', {
+          fieldErrors: result.error.flatten().fieldErrors,
+          formErrors: result.error.flatten().formErrors,
+        })
+      );
+      return;
+    }
+    req.body = result.data;
+    next();
+  };
+}
+
+export function validateQuery<T>(schema: ZodSchema<T>) {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    const result = schema.safeParse(req.query);
+    if (!result.success) {
+      next(
+        BadRequest('Invalid query parameters', {
+          fieldErrors: result.error.flatten().fieldErrors,
+        })
+      );
+      return;
+    }
+    req.query = result.data as unknown as Request['query'];
+    next();
+  };
+}
