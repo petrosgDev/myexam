@@ -257,6 +257,44 @@ const DIAGRAM_SNAPSHOTS: Record<
       { label: 'Core (Backbone) Layer', detail: 'High-speed switching between distribution devices & Internet resources' },
     ],
   },
+  'net1-modes': {
+    kind: 'table',
+    headers: ['Mode', 'Direction', 'Examples'],
+    rows: [
+      ['Simplex', 'One direction only (Unidirectional)', 'Keyboard, Monitor'],
+      ['Half-Duplex', 'Both directions, one at a time', 'Walkie-Talkies'],
+      ['Full-Duplex', 'Both directions simultaneously', 'Telephone network'],
+    ],
+  },
+  'net2-impairments': {
+    kind: 'table',
+    headers: ['Impairment', 'Meaning', 'Key Detail'],
+    rows: [
+      ['Attenuation', 'Loss of energy (converted to heat)', 'Measured in dB (− loss / + gain); fixed with amplifiers'],
+      ['Distortion', 'Signal changes form/shape', 'Different frequencies have different speeds/phases'],
+      ['Noise', 'Unwanted extra signal', 'Thermal, Induced, Crosstalk (EMI), Impulse · SNR = Signal/Noise'],
+    ],
+  },
+  'net3-osi-tcp': {
+    kind: 'table',
+    headers: ['OSI Layer(s)', 'TCP/IP Layer', 'Data Unit (PDU)'],
+    rows: [
+      ['7 Application · 6 Presentation · 5 Session', 'Application', 'Data'],
+      ['4 Transport', 'Transport', 'Segments / Datagrams'],
+      ['3 Network', 'Internet', 'Packets'],
+      ['2 Data Link · 1 Physical', 'Network Interface', 'Frames → Bits'],
+    ],
+  },
+  'net8-workgroup-domain': {
+    kind: 'table',
+    headers: ['Aspect', 'Workgroup', 'Server Domain (AD DS)'],
+    rows: [
+      ['Management', 'Decentralized (peer-to-peer)', 'Centralized via Domain Controller (DC)'],
+      ['Authentication', 'Local accounts per computer', 'Centralized via Active Directory (AD) + SSO'],
+      ['Best Scale', 'Small (up to 20–40 computers)', 'Large enterprise networks'],
+      ['Policies', 'No central security/GPO', 'Group Policy Objects (GPO) & security policies'],
+    ],
+  },
 };
 
 function enrichSlide(slide: NoteSection): NoteSection {

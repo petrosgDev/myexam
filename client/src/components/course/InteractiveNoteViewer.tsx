@@ -47,6 +47,10 @@ function getSlideBeatCount(slide: NoteSection): number {
     'net6-dhcp',
     'net7-ppdioo',
     'net7-layers',
+    'net1-modes',
+    'net2-impairments',
+    'net3-osi-tcp',
+    'net8-workgroup-domain',
   ]);
   if (slide.flow?.steps?.length) return slide.flow.steps.length;
   if (diagramIds.has(slide.id)) {
@@ -68,6 +72,10 @@ function getSlideBeatCount(slide: NoteSection): number {
     if (slide.id === 'net6-dhcp') return 4;
     if (slide.id === 'net7-ppdioo') return 6;
     if (slide.id === 'net7-layers') return 3;
+    if (slide.id === 'net1-modes') return 3;
+    if (slide.id === 'net2-impairments') return 3;
+    if (slide.id === 'net3-osi-tcp') return 4;
+    if (slide.id === 'net8-workgroup-domain') return 2;
     return 1;
   }
   if (slide.keyPoints?.length) return slide.keyPoints.length;

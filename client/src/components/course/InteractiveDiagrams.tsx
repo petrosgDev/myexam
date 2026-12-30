@@ -21,6 +21,12 @@ import {
   TcpHandshakeDiagram,
   TcpVsUdpDiagram,
 } from '@/components/course/NetworkingCh67Diagrams';
+import {
+  ImpairmentsDiagram,
+  OsiTcpMapperDiagram,
+  TransmissionModesDiagram,
+  WorkgroupDomainDiagram,
+} from '@/components/course/NetworkingCh1238Diagrams';
 
 const GOLD = '#F4BE0B';
 
@@ -689,6 +695,14 @@ export function getDiagramForSlide(slideId: string, activeStep: number): React.R
       return <PpdiooCycleDiagram activeStep={activeStep} />;
     case 'net7-layers':
       return <HierarchicalDesignDiagram activeStep={activeStep} />;
+    case 'net1-modes':
+      return <TransmissionModesDiagram activeStep={activeStep} />;
+    case 'net2-impairments':
+      return <ImpairmentsDiagram activeStep={activeStep} />;
+    case 'net3-osi-tcp':
+      return <OsiTcpMapperDiagram activeStep={activeStep} />;
+    case 'net8-workgroup-domain':
+      return <WorkgroupDomainDiagram activeStep={activeStep} />;
     default:
       return null;
   }

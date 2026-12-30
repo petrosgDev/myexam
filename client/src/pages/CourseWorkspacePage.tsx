@@ -28,10 +28,14 @@ function shortChapterLabel(title: string): string {
     .replace(/:\s*File Systems/i, ' · File Systems')
     .replace(/:\s*Systems Programming/i, ' · Sys Prog')
     .replace(/:\s*Security and Protection/i, ' · Security')
+    .replace(/:\s*Introduction\s*[—–-]\s*Data Communications/i, ' · Intro')
+    .replace(/:\s*Data Communication\s*&\s*Transmission/i, ' · Transmission')
+    .replace(/:\s*Network Models and Protocols/i, ' · OSI & TCP/IP')
     .replace(/:\s*Physical and Data Link Layer Concepts/i, ' · Phys & DLL')
     .replace(/:\s*Network Layer Introduction to IP Addressing/i, ' · IP & Routing')
     .replace(/:\s*Transport Layer and Application Protocols/i, ' · Transport')
-    .replace(/:\s*Network Design Methodology and Hierarchical Design/i, ' · Design');
+    .replace(/:\s*Network Design Methodology and Hierarchical Design/i, ' · Design')
+    .replace(/:\s*Basic System and Network Administration Concepts/i, ' · Sys Admin');
 }
 
 export function CourseWorkspacePage() {
