@@ -1,6 +1,26 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUp } from 'lucide-react';
+import {
+  ArpRarpDiagram,
+  BitByteStuffingDiagram,
+  ErrorTypesDiagram,
+  IpBinaryOctetDiagram,
+  MultipleAccessDiagram,
+  MuxDemuxDiagram,
+  NatPatDiagram,
+  OspfHierarchyDiagram,
+  SubnetCalculatorDiagram,
+} from '@/components/course/NetworkingDiagrams';
+import {
+  DhcpDoraDiagram,
+  DnsHierarchyDiagram,
+  EmailProtocolsDiagram,
+  HierarchicalDesignDiagram,
+  PpdiooCycleDiagram,
+  TcpHandshakeDiagram,
+  TcpVsUdpDiagram,
+} from '@/components/course/NetworkingCh67Diagrams';
 
 const GOLD = '#F4BE0B';
 
@@ -637,6 +657,38 @@ export function getDiagramForSlide(slideId: string, activeStep: number): React.R
     case 'ch5-disk-viz':
     case 'ch5-s11':
       return <DiskSeekDiagram activeStep={activeStep} />;
+    case 'net4-mux':
+      return <MuxDemuxDiagram activeStep={activeStep} />;
+    case 'net4-stuffing':
+      return <BitByteStuffingDiagram activeStep={activeStep} />;
+    case 'net4-errors':
+      return <ErrorTypesDiagram />;
+    case 'net4-mac':
+      return <MultipleAccessDiagram />;
+    case 'net5-binary':
+      return <IpBinaryOctetDiagram />;
+    case 'net5-subnet':
+      return <SubnetCalculatorDiagram />;
+    case 'net5-arp':
+      return <ArpRarpDiagram activeStep={activeStep} />;
+    case 'net5-nat':
+      return <NatPatDiagram />;
+    case 'net5-ospf':
+      return <OspfHierarchyDiagram activeStep={activeStep} />;
+    case 'net6-handshake':
+      return <TcpHandshakeDiagram activeStep={activeStep} />;
+    case 'net6-tcp-udp':
+      return <TcpVsUdpDiagram />;
+    case 'net6-email':
+      return <EmailProtocolsDiagram />;
+    case 'net6-dns':
+      return <DnsHierarchyDiagram activeStep={activeStep} />;
+    case 'net6-dhcp':
+      return <DhcpDoraDiagram activeStep={activeStep} />;
+    case 'net7-ppdioo':
+      return <PpdiooCycleDiagram activeStep={activeStep} />;
+    case 'net7-layers':
+      return <HierarchicalDesignDiagram activeStep={activeStep} />;
     default:
       return null;
   }

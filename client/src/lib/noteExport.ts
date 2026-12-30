@@ -120,6 +120,143 @@ const DIAGRAM_SNAPSHOTS: Record<
       ['C-SCAN (Circular SCAN)', '391 tracks', '(199−50)+(199−0)+(43−0)'],
     ],
   },
+  'net4-mux': {
+    kind: 'flow',
+    steps: [
+      { label: 'n Input Lines', detail: 'Multiple data streams entering the MUX' },
+      { label: 'MUX (n → 1)', detail: 'Combines streams onto one physical link' },
+      { label: '1 Link · n Channels', detail: 'Shared via FDM (analog), WDM (fiber), or TDM (digital)' },
+      { label: 'DEMUX (1 → n)', detail: 'Separates back to component output lines' },
+    ],
+  },
+  'net4-stuffing': {
+    kind: 'table',
+    headers: ['Approach', 'Flag Pattern', 'Stuffing Rule'],
+    rows: [
+      ['Byte (Character) Stuffing', '8-bit FLAG byte', 'Insert ESC before accidental FLAG/ESC in data; receiver removes ESC'],
+      ['Bit Stuffing', '01111110', 'After five consecutive 1s in data, stuff a 0 bit'],
+    ],
+  },
+  'net4-errors': {
+    kind: 'table',
+    headers: ['Error Type', 'Definition', 'Example'],
+    rows: [
+      ['Single-Bit Error', 'Only 1 bit changed (0↔1)', '00000010 → 00001010'],
+      ['Burst Error', '2 or more bits changed; length = first to last corrupted bit', 'Length 8 bits spanning 4 flipped positions'],
+    ],
+  },
+  'net4-mac': {
+    kind: 'table',
+    headers: ['Category', 'Protocols'],
+    rows: [
+      ['Random Access', 'ALOHA · CSMA · CSMA/CD · CSMA/CA'],
+      ['Controlled Access', 'Reservation · Polling · Token Passing'],
+      ['Channelization', 'FDMA · TDMA · CDMA'],
+    ],
+  },
+  'net5-binary': {
+    kind: 'table',
+    headers: ['Bit Weight', '128', '64', '32', '16', '8', '4', '2', '1'],
+    rows: [
+      ['00100111 (= 39)', '0', '0', '1', '0', '0', '1', '1', '1'],
+      ['11111111 (= 255)', '1', '1', '1', '1', '1', '1', '1', '1'],
+    ],
+  },
+  'net5-subnet': {
+    kind: 'table',
+    headers: ['Example', 'Mask', 'Subnets / Usable Hosts', 'Corrected Broadcasts'],
+    rows: [
+      ['192.168.10.0/26', '255.255.255.192', '4 subnets · 62 usable hosts', '.63 · .127 · .191 (fixed!) · .255'],
+      ['172.16.0.0/22', '255.255.252.0', '64 subnets · 1,022 usable (fixed!)', '3.255 · 7.255 (fixed!) · 11.255'],
+    ],
+  },
+  'net5-arp': {
+    kind: 'flow',
+    steps: [
+      { label: 'ARP Request', detail: 'Broadcast: Who has IP 141.23.56.23?' },
+      { label: 'ARP Reply', detail: 'Unicast: My MAC is A4:6E:F4:59:83:AB' },
+      { label: 'RARP', detail: 'Broadcast MAC → Server replies with IP' },
+    ],
+  },
+  'net5-nat': {
+    kind: 'table',
+    headers: ['Mode', 'Mapping', 'Key Feature'],
+    rows: [
+      ['Static NAT', '1:1 (Fixed)', 'Internal host permanently mapped to fixed public IP'],
+      ['Dynamic NAT', 'Pool (FCFS)', 'Public IP assigned for session, returned to pool afterward'],
+      ['PAT (Overload)', 'Many:1 (Ports)', 'Multiple hosts share 1 public IP via unique ports (65,536 total)'],
+    ],
+  },
+  'net5-ospf': {
+    kind: 'flow',
+    steps: [
+      { label: 'Area 0 (Backbone)', detail: 'Top layer of OSPF hierarchy (max 50 routers/area)' },
+      { label: 'ABR', detail: 'Area Border Router connects Area 1 / Area 51 to Area 0' },
+      { label: 'ASBR', detail: 'Connects OSPF to external protocols like EIGRP' },
+    ],
+  },
+  'net6-handshake': {
+    kind: 'flow',
+    steps: [
+      { label: '1. SYN', detail: 'Client → Server: intention to connect & synchronize sequence numbers (seq=8000)' },
+      { label: '2. SYN + ACK', detail: 'Server → Client: acknowledges SYN (ack=8001) & sends own seq=15000' },
+      { label: '3. ACK', detail: 'Client → Server: confirms connection established (ack=15001)' },
+    ],
+  },
+  'net6-tcp-udp': {
+    kind: 'table',
+    headers: ['Feature', 'TCP (Transmission Control Protocol)', 'UDP (User Datagram Protocol)'],
+    rows: [
+      ['Connection', 'Connection-oriented (3-way handshake)', 'Connectionless (no setup)'],
+      ['Reliability', 'Reliable, guaranteed delivery, ACKs & retransmission', 'Unreliable, no guaranteed delivery'],
+      ['Flow / Error Control', 'Byte-oriented flow control & error control', 'No flow control & no error control'],
+      ['Overhead / Examples', 'Higher overhead · HTTP, FTP, Telnet, SMTP', 'Low overhead · DNS, DHCP, RIP, TFTP'],
+    ],
+  },
+  'net6-email': {
+    kind: 'flow',
+    steps: [
+      { label: 'SMTP (Port 25)', detail: 'Sends mail client → server and relays server → server' },
+      { label: 'POP3 (Port 110)', detail: 'Downloads messages to client & deletes from server (not centralized)' },
+      { label: 'IMAP4 (Port 143)', detail: 'Downloads copies; keeps originals on server until manually deleted' },
+    ],
+  },
+  'net6-dns': {
+    kind: 'flow',
+    steps: [
+      { label: 'Root & TLDs', detail: '.au, .et, .co, .com, .jp, .org hierarchical namespace' },
+      { label: 'Second-Level Domain', detail: 'Authoritative zone database files (e.g., cisco.com)' },
+      { label: 'FQDN Host Lookup', detail: 'Resolver queries local cache first, forwards if missing (H1.cisco.com)' },
+    ],
+  },
+  'net6-dhcp': {
+    kind: 'flow',
+    steps: [
+      { label: 'D · Discover', detail: 'Client broadcasts request to locate a DHCP server' },
+      { label: 'O · Offer', detail: 'Server offers an available IP lease (e.g., 10.0.0.2)' },
+      { label: 'R · Request', detail: 'Client formally requests the offered IP address' },
+      { label: 'A · ACK', detail: 'Server acknowledges and leases IP for a limited period' },
+    ],
+  },
+  'net7-ppdioo': {
+    kind: 'flow',
+    steps: [
+      { label: 'Prepare', detail: 'Org requirements, strategy, conceptual architecture & technologies' },
+      { label: 'Plan', detail: 'Network requirements, site assessment & gap analysis' },
+      { label: 'Design', detail: 'Detailed design for availability, reliability, security, scalability & performance' },
+      { label: 'Implement', detail: 'Approve, integrate & verify devices without disrupting existing network' },
+      { label: 'Operate', detail: 'Final test: daily health, fault detection & performance monitoring' },
+      { label: 'Optimize', detail: 'Proactively identify & resolve issues; may lead to redesign' },
+    ],
+  },
+  'net7-layers': {
+    kind: 'flow',
+    steps: [
+      { label: 'Access Layer', detail: 'Connects PCs, printers, IP phones, switches & APs; port security' },
+      { label: 'Distribution Layer', detail: 'Aggregates access switches, VLAN routing & access control policies' },
+      { label: 'Core (Backbone) Layer', detail: 'High-speed switching between distribution devices & Internet resources' },
+    ],
+  },
 };
 
 function enrichSlide(slide: NoteSection): NoteSection {

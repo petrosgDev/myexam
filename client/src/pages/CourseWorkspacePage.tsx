@@ -27,7 +27,11 @@ function shortChapterLabel(title: string): string {
     .replace(/:\s*Device Management/i, ' · Devices')
     .replace(/:\s*File Systems/i, ' · File Systems')
     .replace(/:\s*Systems Programming/i, ' · Sys Prog')
-    .replace(/:\s*Security and Protection/i, ' · Security');
+    .replace(/:\s*Security and Protection/i, ' · Security')
+    .replace(/:\s*Physical and Data Link Layer Concepts/i, ' · Phys & DLL')
+    .replace(/:\s*Network Layer Introduction to IP Addressing/i, ' · IP & Routing')
+    .replace(/:\s*Transport Layer and Application Protocols/i, ' · Transport')
+    .replace(/:\s*Network Design Methodology and Hierarchical Design/i, ' · Design');
 }
 
 export function CourseWorkspacePage() {

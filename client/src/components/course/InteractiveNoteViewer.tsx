@@ -31,6 +31,22 @@ function getSlideBeatCount(slide: NoteSection): number {
     'ch4-s8',
     'ch5-disk-viz',
     'ch5-s11',
+    'net4-mux',
+    'net4-stuffing',
+    'net4-errors',
+    'net4-mac',
+    'net5-binary',
+    'net5-subnet',
+    'net5-arp',
+    'net5-nat',
+    'net5-ospf',
+    'net6-handshake',
+    'net6-tcp-udp',
+    'net6-email',
+    'net6-dns',
+    'net6-dhcp',
+    'net7-ppdioo',
+    'net7-layers',
   ]);
   if (slide.flow?.steps?.length) return slide.flow.steps.length;
   if (diagramIds.has(slide.id)) {
@@ -43,6 +59,16 @@ function getSlideBeatCount(slide: NoteSection): number {
     if (slide.id === 'ch3-replacement') return 7;
     if (slide.id === 'ch4-s8') return 3;
     if (slide.id === 'ch5-disk-viz' || slide.id === 'ch5-s11') return 9;
+    if (slide.id === 'net4-mux') return 2;
+    if (slide.id === 'net4-stuffing') return 2;
+    if (slide.id === 'net5-arp') return 2;
+    if (slide.id === 'net5-ospf') return 3;
+    if (slide.id === 'net6-handshake') return 3;
+    if (slide.id === 'net6-dns') return 3;
+    if (slide.id === 'net6-dhcp') return 4;
+    if (slide.id === 'net7-ppdioo') return 6;
+    if (slide.id === 'net7-layers') return 3;
+    return 1;
   }
   if (slide.keyPoints?.length) return slide.keyPoints.length;
   if (slide.splitCards?.length) return slide.splitCards.length;
