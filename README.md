@@ -96,3 +96,4 @@ Set `AI_PROVIDER` in `.env` (never expose keys to `client/`):
 - `GET /api/dashboard`, `GET /api/analytics`
 - `GET /api/revision/wrong-answers`, `GET /api/revision/difficult`, `GET /api/revision/topics`, CRUD + SM-2 review `/api/revision/flashcards`
 - `GET /api/settings/ai-status`
+# myexam
