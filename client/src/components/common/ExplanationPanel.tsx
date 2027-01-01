@@ -126,7 +126,7 @@ export function ExplanationPanel({
 
       {explanationMeta?.commonMistakes && explanationMeta.commonMistakes.length > 0 && (
         <div className="space-y-1">
-          <p className="flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-400">
+          <p className="flex items-center gap-1 font-semibold text-[#5B21B6] dark:text-[#C4B5FD]">
             <AlertCircle className="h-3.5 w-3.5" /> Common Mistakes
           </p>
           <ul className="list-disc pl-4 text-muted-foreground space-y-0.5">
@@ -140,7 +140,7 @@ export function ExplanationPanel({
       {(explanationMeta?.relatedConcepts?.length || explanationMeta?.recommendedRevisionTopic) && (
         <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border/60">
           {explanationMeta?.recommendedRevisionTopic && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B] px-2.5 py-0.5 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD] px-2.5 py-0.5 text-[11px] font-semibold">
               Revise: {explanationMeta.recommendedRevisionTopic}
             </span>
           )}

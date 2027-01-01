@@ -18,9 +18,9 @@ export type AnswerProvenance =
 export type ExamMode = 'EXAM_SIMULATION' | 'LEARNING' | 'PRACTICE' | 'WEAKNESS';
 
 export interface ExplanationMeta {
-  whyCorrect: string;
+  whyCorrect?: string;
   whyOthersIncorrect?: Array<{ option: string; reason: string }>;
-  conceptExplanation: string;
+  conceptExplanation?: string;
   practicalExample?: string;
   commonMistakes?: string[];
   relatedConcepts?: string[];
@@ -35,6 +35,14 @@ export interface ExplanationMeta {
   };
   sourceGrounded?: boolean;
   provenanceNote?: string;
+  examPaper?: string;
+  paperTitle?: string;
+  shortLabel?: string;
+  subtitle?: string;
+  paperOrder?: number;
+  sectionLabel?: string;
+  sourceImages?: string[];
+  whatIf?: Record<string, string>;
 }
 
 export interface User {
@@ -304,6 +312,17 @@ export interface WorkspaceQuestion {
   answerTolerance?: number | null;
   matchingPairs?: Array<{ left: string; right: string }>;
   explanation?: string | null;
+  explanationMetaJson?: {
+    examPaper?: string;
+    paperTitle?: string;
+    shortLabel?: string;
+    subtitle?: string;
+    paperOrder?: number;
+    sectionLabel?: string;
+    sourceImages?: string[];
+    whatIf?: Record<string, string>;
+    [key: string]: unknown;
+  } | null;
   explanationMeta?: ExplanationMeta | null;
   sourceExcerpt?: string | null;
   answer: {

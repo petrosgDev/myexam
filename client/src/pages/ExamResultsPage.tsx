@@ -306,7 +306,7 @@ export function ExamResultsPage() {
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: axisColor }} axisLine={false} tickLine={false} />
                   <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: axisColor }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => [`${v}%`, 'Score']} />
-                  <Bar dataKey="scorePercent" fill="#F4BE0B" radius={[8, 8, 0, 0]} maxBarSize={42} />
+                  <Bar dataKey="scorePercent" fill="#6624D4" radius={[8, 8, 0, 0]} maxBarSize={42} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>

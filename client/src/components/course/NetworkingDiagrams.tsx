@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-const GOLD = '#F4BE0B';
+const VIOLET = '#6624D4';
 
 /* 1. Animated MUX -> Shared Link -> DEMUX (Ch 4) */
 export function MuxDemuxDiagram({ activeStep }: { activeStep: number }) {
@@ -11,7 +11,7 @@ export function MuxDemuxDiagram({ activeStep }: { activeStep: number }) {
       label: 'FDM (Frequency Division Multiplexing)',
       tag: 'Analog · Same time, different frequencies',
       lanes: ['Ch 1: 1–5 Hz', 'Ch 2: 7–12 Hz', 'Ch 3: 14–19 Hz'],
-      colors: ['#F4BE0B', '#3B82F6', '#10B981'],
+      colors: ['#6624D4', '#3B82F6', '#10B981'],
     },
     WDM: {
       label: 'WDM (Wavelength Division Multiplexing)',
@@ -23,7 +23,7 @@ export function MuxDemuxDiagram({ activeStep }: { activeStep: number }) {
       label: 'TDM (Time Division Multiplexing)',
       tag: 'Digital · Same frequency, different time slots',
       lanes: ['Slot 1', 'Slot 2', 'Slot 3'],
-      colors: ['#F4BE0B', '#111315', '#64748B'],
+      colors: ['#6624D4', '#111315', '#64748B'],
     },
   }[mode];
 
@@ -74,7 +74,7 @@ export function MuxDemuxDiagram({ activeStep }: { activeStep: number }) {
         </motion.div>
 
         {/* Single shared link with animated signal pulses */}
-        <div className="relative w-full md:flex-1 max-w-md h-16 rounded-xl border-2 border-[#F4BE0B]/70 bg-[#FFFBEF] dark:bg-[#F4BE0B]/10 overflow-hidden flex items-center justify-center">
+        <div className="relative w-full md:flex-1 max-w-md h-16 rounded-xl border-2 border-[#6624D4]/70 bg-[#F4F0FD] dark:bg-[#6624D4]/12 overflow-hidden flex items-center justify-center">
           <div className="flex w-full justify-around px-2">
             {mode === 'TDM' ? (
               [0, 1, 2, 0, 1, 2].map((idx, k) => (
@@ -110,7 +110,7 @@ export function MuxDemuxDiagram({ activeStep }: { activeStep: number }) {
         {/* DEMUX */}
         <motion.div
           animate={{ scale: activeStep >= 1 ? 1.04 : 1 }}
-          className="rounded-2xl bg-[#F4BE0B] text-[#111315] px-4 py-8 text-center shrink-0 min-w-[92px] shadow-sm"
+          className="rounded-2xl bg-[#6624D4] text-white px-4 py-8 text-center shrink-0 min-w-[92px] shadow-sm"
         >
           <p className="font-display text-sm font-extrabold">DEMUX</p>
           <p className="text-[10px] opacity-80 mt-0.5">1 → n</p>
@@ -183,7 +183,7 @@ export function BitByteStuffingDiagram({ activeStep }: { activeStep: number }) {
                     animate={{ scale: 1, opacity: 1 }}
                     className={`rounded-lg border px-3 py-2 font-mono text-xs font-bold ${
                       isInserted
-                        ? 'border-[#F4BE0B] bg-[#F4BE0B] text-[#111315] shadow-sm'
+                        ? 'border-[#6624D4] bg-[#6624D4] text-white shadow-sm'
                         : isBoundary
                           ? 'border-primary bg-primary text-primary-foreground'
                           : isAccidental
@@ -216,7 +216,7 @@ export function BitByteStuffingDiagram({ activeStep }: { activeStep: number }) {
               <motion.span
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="rounded bg-[#F4BE0B] text-[#111315] px-2.5 py-1.5 font-extrabold shadow-sm"
+                className="rounded bg-[#6624D4] text-white px-2.5 py-1.5 font-extrabold shadow-sm"
               >
                 0
               </motion.span>
@@ -275,7 +275,7 @@ export function ErrorTypesDiagram() {
             <span
               key={i}
               className={`flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-sm font-bold ${
-                flipped.has(i) ? 'border-[#F4BE0B] bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/20 dark:text-[#F4BE0B]' : 'border-border bg-card'
+                flipped.has(i) ? 'border-[#6624D4] bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#6624D4]' : 'border-border bg-card'
               }`}
             >
               {b}
@@ -369,7 +369,7 @@ export function MultipleAccessDiagram() {
             key={it.name}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-xl border border-border bg-card border-l-4 border-l-[#F4BE0B] p-4 space-y-1"
+            className="rounded-xl border border-border bg-card border-l-4 border-l-[#6624D4] p-4 space-y-1"
           >
             <p className="font-display text-sm font-bold text-foreground">{it.name}</p>
             <p className="text-xs text-muted-foreground leading-relaxed">{it.note}</p>
@@ -411,7 +411,7 @@ export function IpBinaryOctetDiagram() {
           ))}
         </div>
         <span className="font-mono text-sm font-bold text-foreground">
-          Decimal: <span className="text-[#B8860B] dark:text-[#F4BE0B] text-lg">{total}</span>
+          Decimal: <span className="text-[#6624D4] dark:text-[#C4B5FD] text-lg">{total}</span>
         </span>
       </div>
 
@@ -425,7 +425,7 @@ export function IpBinaryOctetDiagram() {
               onClick={() => toggle(i)}
               className={`rounded-xl border py-3 flex flex-col items-center gap-1 transition-all ${
                 on
-                  ? 'border-[#F4BE0B] bg-[#F4BE0B] text-[#111315] shadow-sm scale-[1.03]'
+                  ? 'border-[#6624D4] bg-[#6624D4] text-white shadow-sm scale-[1.03]'
                   : 'border-border bg-card text-muted-foreground hover:border-foreground/30'
               }`}
             >
@@ -491,7 +491,7 @@ export function SubnetCalculatorDiagram() {
           Example 2: 172.16.0.0/22 (1000 hosts)
         </button>
       </div>
-      <p className="text-xs font-mono text-[#B8860B] dark:text-[#F4BE0B] font-semibold">{data.summary}</p>
+      <p className="text-xs font-mono text-[#6624D4] dark:text-[#C4B5FD] font-semibold">{data.summary}</p>
       <div className="overflow-x-auto">
         <table className="w-full text-xs sm:text-sm">
           <thead>
@@ -508,7 +508,7 @@ export function SubnetCalculatorDiagram() {
                 <td className="py-2 pr-3 font-bold text-foreground font-sans">{r[0]}</td>
                 <td className="py-2 pr-3 text-foreground">{r[1]}</td>
                 <td className="py-2 pr-3 text-muted-foreground">{r[2]}</td>
-                <td className="py-2 text-[#9A6E00] dark:text-[#F4BE0B] font-semibold">{r[3]}</td>
+                <td className="py-2 text-[#5B21B6] dark:text-[#C4B5FD] font-semibold">{r[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -550,7 +550,7 @@ export function ArpRarpDiagram({ activeStep }: { activeStep: number }) {
           <motion.div
             animate={{ x: isReply ? 0 : [0, 12, 0] }}
             transition={{ repeat: isReply ? 0 : Infinity, duration: 1.8 }}
-            className="rounded-full bg-[#F4BE0B] text-[#111315] px-4 py-1.5 text-xs font-bold inline-block"
+            className="rounded-full bg-[#6624D4] text-white px-4 py-1.5 text-xs font-bold inline-block"
           >
             {proto === 'ARP'
               ? '1. Broadcast Request: Who has 141.23.56.23?'
@@ -565,7 +565,7 @@ export function ArpRarpDiagram({ activeStep }: { activeStep: number }) {
           </div>
         </div>
 
-        <div className="rounded-xl border-2 border-[#F4BE0B] bg-card px-4 py-3 text-center shrink-0">
+        <div className="rounded-xl border-2 border-[#6624D4] bg-card px-4 py-3 text-center shrink-0">
           <p className="font-display text-sm font-bold">{proto === 'ARP' ? 'System B' : 'RARP Server'}</p>
           <p className="text-[10px] text-muted-foreground font-mono">Responds</p>
         </div>
@@ -628,8 +628,8 @@ export function NatPatDiagram() {
         {map.rows.map(([inside, arrow, outside], i) => (
           <div key={i} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-2.5 font-mono text-xs sm:text-sm">
             <span className="font-semibold text-foreground">{inside}</span>
-            <span className="text-[#C68E00] font-bold">{arrow}</span>
-            <span className="font-semibold text-[#9A6E00] dark:text-[#F4BE0B]">{outside}</span>
+            <span className="text-[#6624D4] font-bold">{arrow}</span>
+            <span className="font-semibold text-[#5B21B6] dark:text-[#C4B5FD]">{outside}</span>
           </div>
         ))}
       </div>
@@ -647,16 +647,16 @@ export function OspfHierarchyDiagram({ activeStep }: { activeStep: number }) {
         <motion.g animate={{ opacity: step >= 2 ? 1 : 0.35 }}>
           <rect x="210" y="6" width="140" height="36" rx="18" fill="hsl(var(--secondary))" stroke="hsl(var(--border))" strokeWidth="1.5" />
           <text x="280" y="29" textAnchor="middle" className="fill-foreground text-[12px] font-bold">External (EIGRP)</text>
-          <line x1="280" y1="42" x2="280" y2="66" stroke={GOLD} strokeWidth="2.5" />
+          <line x1="280" y1="42" x2="280" y2="66" stroke="#6624D4" strokeWidth="2.5" />
         </motion.g>
 
         {/* Area 0 Backbone */}
-        <rect x="145" y="70" width="270" height="60" rx="22" fill={step >= 0 ? 'rgba(244,190,11,0.14)' : 'hsl(var(--secondary))'} stroke={GOLD} strokeWidth="2.5" />
+        <rect x="145" y="70" width="270" height="60" rx="22" fill={step >= 0 ? 'rgba(244,190,11,0.14)' : 'hsl(var(--secondary))'} stroke="#6624D4" strokeWidth="2.5" />
         <text x="280" y="106" textAnchor="middle" className="fill-foreground text-[14px] font-extrabold">Area 0 (Backbone Area)</text>
 
         {/* ASBR pill */}
         <motion.g animate={{ opacity: step >= 2 ? 1 : 0.3 }}>
-          <rect x="248" y="57" width="64" height="22" rx="8" fill={GOLD} />
+          <rect x="248" y="57" width="64" height="22" rx="8" fill="#6624D4" />
           <text x="280" y="72" textAnchor="middle" fill="#111315" className="text-[10px] font-mono font-extrabold">ASBR</text>
         </motion.g>
 

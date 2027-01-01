@@ -28,7 +28,7 @@ import {
   WorkgroupDomainDiagram,
 } from '@/components/course/NetworkingCh1238Diagrams';
 
-const GOLD = '#F4BE0B';
+const VIOLET = '#6624D4';
 
 /* 1. Concentric Rings: User → Shell → Kernel → Hardware (OS Ch 1) */
 export function KernelShellDiagram({ activeStep }: { activeStep: number }) {
@@ -52,7 +52,7 @@ export function KernelShellDiagram({ activeStep }: { activeStep: number }) {
               key={ring.label}
               className={`absolute rounded-full border-2 flex items-start justify-center pt-2 transition-all duration-300 ${sizes[i]} ${
                 active
-                  ? 'border-[#F4BE0B] bg-[#FFF6D6]/70 dark:bg-[#F4BE0B]/20 shadow-sm'
+                  ? 'border-[#6624D4] bg-[#F1ECFE]/70 dark:bg-[#6624D4]/20 shadow-sm'
                   : reached
                     ? 'border-foreground/25 bg-card'
                     : 'border-border/60 bg-secondary/40 opacity-50'
@@ -60,7 +60,7 @@ export function KernelShellDiagram({ activeStep }: { activeStep: number }) {
             >
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider ${
-                  active ? 'text-[#9A6E00] dark:text-[#F4BE0B]' : 'text-muted-foreground'
+                  active ? 'text-[#5B21B6] dark:text-[#C4B5FD]' : 'text-muted-foreground'
                 } ${i === 3 ? 'pt-3 text-[9px]' : ''}`}
               >
                 {ring.label.split(' ')[0]}
@@ -70,7 +70,7 @@ export function KernelShellDiagram({ activeStep }: { activeStep: number }) {
         })}
       </div>
       <div className="space-y-2 max-w-xs text-left">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#B8860B] dark:text-[#F4BE0B]">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#6624D4] dark:text-[#C4B5FD]">
           Layer {idx + 1} of 4
         </p>
         <p className="font-display text-lg font-bold text-foreground">{rings[idx].label}</p>
@@ -104,14 +104,14 @@ export function MemoryLayoutDiagram({ activeStep }: { activeStep: number }) {
             transition={{ duration: 0.25 }}
             className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition-colors ${
               isCurrent
-                ? 'border-[#F4BE0B] bg-[#FFF9E6]/70 dark:bg-[#F4BE0B]/15'
+                ? 'border-[#6624D4] bg-[#F4F0FD]/70 dark:bg-[#6624D4]/15'
                 : 'border-border bg-secondary/40'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
-                  isCurrent ? 'bg-[#F4BE0B] text-[#111315]' : 'bg-primary text-primary-foreground'
+                  isCurrent ? 'bg-[#6624D4] text-white' : 'bg-primary text-primary-foreground'
                 }`}
               >
                 {seg.code}
@@ -119,8 +119,8 @@ export function MemoryLayoutDiagram({ activeStep }: { activeStep: number }) {
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground leading-tight flex items-center gap-1.5">
                   {seg.name}
-                  {seg.code === 'S' && <ArrowDown className="h-3 w-3 text-[#C68E00]" />}
-                  {seg.code === 'H' && <ArrowUp className="h-3 w-3 text-[#C68E00]" />}
+                  {seg.code === 'S' && <ArrowDown className="h-3 w-3 text-[#6624D4]" />}
+                  {seg.code === 'H' && <ArrowUp className="h-3 w-3 text-[#6624D4]" />}
                 </p>
                 {isShown && <p className="text-[11.5px] text-muted-foreground truncate">{seg.desc}</p>}
               </div>
@@ -151,17 +151,17 @@ export function ProcessStatesDiagram({ activeStep }: { activeStep: number }) {
             <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" className="text-muted-foreground/60" />
           </marker>
           <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill={GOLD} />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6624D4" />
           </marker>
         </defs>
 
         {/* Edges */}
-        <line x1="95" y1="80" x2="140" y2="80" stroke={idx >= 1 ? GOLD : 'currentColor'} strokeOpacity={idx >= 1 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 1 ? 'url(#arrGold)' : 'url(#arr)'} />
-        <line x1="227" y1="74" x2="290" y2="74" stroke={idx >= 2 ? GOLD : 'currentColor'} strokeOpacity={idx >= 2 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 2 ? 'url(#arrGold)' : 'url(#arr)'} />
+        <line x1="95" y1="80" x2="140" y2="80" stroke={idx >= 1 ? VIOLET : 'currentColor'} strokeOpacity={idx >= 1 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 1 ? 'url(#arrGold)' : 'url(#arr)'} />
+        <line x1="227" y1="74" x2="290" y2="74" stroke={idx >= 2 ? VIOLET : 'currentColor'} strokeOpacity={idx >= 2 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 2 ? 'url(#arrGold)' : 'url(#arr)'} />
         <line x1="292" y1="88" x2="229" y2="88" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arr)" />
-        <path d="M 335 104 Q 335 150 302 168" fill="none" stroke={idx >= 3 ? GOLD : 'currentColor'} strokeOpacity={idx >= 3 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 3 ? 'url(#arrGold)' : 'url(#arr)'} />
+        <path d="M 335 104 Q 335 150 302 168" fill="none" stroke={idx >= 3 ? VIOLET : 'currentColor'} strokeOpacity={idx >= 3 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 3 ? 'url(#arrGold)' : 'url(#arr)'} />
         <path d="M 218 168 Q 185 150 185 104" fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arr)" />
-        <line x1="380" y1="80" x2="425" y2="80" stroke={idx >= 4 ? GOLD : 'currentColor'} strokeOpacity={idx >= 4 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 4 ? 'url(#arrGold)' : 'url(#arr)'} />
+        <line x1="380" y1="80" x2="425" y2="80" stroke={idx >= 4 ? VIOLET : 'currentColor'} strokeOpacity={idx >= 4 ? 1 : 0.25} strokeWidth="2" markerEnd={idx >= 4 ? 'url(#arrGold)' : 'url(#arr)'} />
 
         {/* Labels */}
         <text x="118" y="69" textAnchor="middle" className="fill-muted-foreground text-[9px]">admit</text>
@@ -183,7 +183,7 @@ export function ProcessStatesDiagram({ activeStep }: { activeStep: number }) {
                 width="84"
                 height="44"
                 rx="12"
-                fill={active ? GOLD : visited ? 'hsl(var(--primary))' : 'hsl(var(--secondary))'}
+                fill={active ? VIOLET : visited ? 'hsl(var(--primary))' : 'hsl(var(--secondary))'}
                 className="transition-all duration-300"
               />
               <text
@@ -285,7 +285,7 @@ export function GanttChartDiagram({ activeStep }: { activeStep: number }) {
                 style={{ width: `${width}%` }}
                 className={`flex items-center justify-center border-r border-background/60 font-mono text-xs font-bold transition-colors last:border-r-0 ${
                   isCurrent
-                    ? 'bg-[#F4BE0B] text-[#111315]'
+                    ? 'bg-[#6624D4] text-white'
                     : shown
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-secondary text-muted-foreground'
@@ -321,7 +321,7 @@ export function DeadlockCycleDiagram({ activeStep }: { activeStep: number }) {
       <svg viewBox="0 0 360 175" className="w-full max-w-md mx-auto h-auto">
         <defs>
           <marker id="dlArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill={GOLD} />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6624D4" />
           </marker>
           <marker id="dlGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" className="text-muted-foreground/40" />
@@ -329,13 +329,13 @@ export function DeadlockCycleDiagram({ activeStep }: { activeStep: number }) {
         </defs>
 
         {/* P1 holds R1 */}
-        <line x1="90" y1="68" x2="90" y2="108" stroke={step >= 0 ? GOLD : 'currentColor'} strokeWidth="2.5" markerEnd="url(#dlArr)" />
+        <line x1="90" y1="68" x2="90" y2="108" stroke={step >= 0 ? VIOLET : 'currentColor'} strokeWidth="2.5" markerEnd="url(#dlArr)" />
         {/* P1 requests R2 */}
-        <line x1="115" y1="130" x2="245" y2="130" stroke={step >= 1 ? GOLD : 'currentColor'} strokeOpacity={step >= 1 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 1 ? 'url(#dlArr)' : 'url(#dlGray)'} />
+        <line x1="115" y1="130" x2="245" y2="130" stroke={step >= 1 ? VIOLET : 'currentColor'} strokeOpacity={step >= 1 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 1 ? 'url(#dlArr)' : 'url(#dlGray)'} />
         {/* R2 held by P2 */}
-        <line x1="270" y1="108" x2="270" y2="68" stroke={step >= 2 ? GOLD : 'currentColor'} strokeOpacity={step >= 2 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 2 ? 'url(#dlArr)' : 'url(#dlGray)'} />
+        <line x1="270" y1="108" x2="270" y2="68" stroke={step >= 2 ? VIOLET : 'currentColor'} strokeOpacity={step >= 2 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 2 ? 'url(#dlArr)' : 'url(#dlGray)'} />
         {/* P2 requests R1 */}
-        <line x1="245" y1="46" x2="115" y2="46" stroke={step >= 3 ? GOLD : 'currentColor'} strokeOpacity={step >= 3 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 3 ? 'url(#dlArr)' : 'url(#dlGray)'} />
+        <line x1="245" y1="46" x2="115" y2="46" stroke={step >= 3 ? VIOLET : 'currentColor'} strokeOpacity={step >= 3 ? 1 : 0.25} strokeWidth="2.5" markerEnd={step >= 3 ? 'url(#dlArr)' : 'url(#dlGray)'} />
 
         {/* Resource boxes */}
         <rect x="65" y="24" width="50" height="44" rx="8" fill="hsl(var(--secondary))" stroke="hsl(var(--border))" strokeWidth="1.5" />
@@ -345,10 +345,10 @@ export function DeadlockCycleDiagram({ activeStep }: { activeStep: number }) {
         <text x="270" y="134" textAnchor="middle" className="fill-foreground text-xs font-mono font-bold">R2</text>
 
         {/* Process circles */}
-        <circle cx="90" cy="130" r="24" fill={step === 3 ? GOLD : 'hsl(var(--primary))'} />
+        <circle cx="90" cy="130" r="24" fill={step === 3 ? VIOLET : 'hsl(var(--primary))'} />
         <text x="90" y="134" textAnchor="middle" fill={step === 3 ? '#111315' : 'hsl(var(--primary-foreground))'} className="text-xs font-mono font-bold">P1</text>
 
-        <circle cx="270" cy="46" r="24" fill={step === 3 ? GOLD : 'hsl(var(--primary))'} />
+        <circle cx="270" cy="46" r="24" fill={step === 3 ? VIOLET : 'hsl(var(--primary))'} />
         <text x="270" y="50" textAnchor="middle" fill={step === 3 ? '#111315' : 'hsl(var(--primary-foreground))'} className="text-xs font-mono font-bold">P2</text>
       </svg>
       <p className="text-center text-xs text-muted-foreground">
@@ -418,11 +418,11 @@ export function DiskSeekDiagram({ activeStep }: { activeStep: number }) {
           </g>
         ))}
 
-        <polyline fill="none" stroke={GOLD} strokeWidth="2.5" strokeLinejoin="round" points={polylinePoints} />
+        <polyline fill="none" stroke="#6624D4" strokeWidth="2.5" strokeLinejoin="round" points={polylinePoints} />
 
         {seq.slice(0, hops + 1).map((t, i) => (
           <g key={i}>
-            <circle cx={toX(t)} cy={toY(i)} r={i === hops ? 5.5 : 3.5} fill={i === 0 ? 'hsl(var(--primary))' : GOLD} />
+            <circle cx={toX(t)} cy={toY(i)} r={i === hops ? 5.5 : 3.5} fill={i === 0 ? 'hsl(var(--primary))' : VIOLET} />
             <text x={toX(t) + (t > 165 ? -9 : 9)} y={toY(i) + 3.5} textAnchor={t > 165 ? 'end' : 'start'} className="fill-foreground text-[9.5px] font-mono font-semibold">
               {t}
             </text>
@@ -510,7 +510,7 @@ export function PageReplacementDiagram({ activeStep }: { activeStep: number }) {
         <div className="inline-flex gap-1">
           {trace.map((col, i) => (
             <div key={i} className="flex flex-col items-center gap-1 min-w-[26px]">
-              <span className={`font-mono text-[11px] font-bold ${col.fault ? 'text-[#B8860B] dark:text-[#F4BE0B]' : 'text-muted-foreground/60'}`}>
+              <span className={`font-mono text-[11px] font-bold ${col.fault ? 'text-[#6624D4] dark:text-[#C4B5FD]' : 'text-muted-foreground/60'}`}>
                 {col.ref}
               </span>
               {col.frames.map((v, r) => (
@@ -518,7 +518,7 @@ export function PageReplacementDiagram({ activeStep }: { activeStep: number }) {
                   key={r}
                   className={`flex h-6 w-6 items-center justify-center rounded text-[10px] font-mono font-semibold border ${
                     col.fault
-                      ? 'border-[#F4BE0B]/60 bg-[#FFF6D6]/70 dark:bg-[#F4BE0B]/15 text-foreground'
+                      ? 'border-[#6624D4]/60 bg-[#F1ECFE]/70 dark:bg-[#6624D4]/15 text-foreground'
                       : 'border-border/50 bg-secondary/40 text-muted-foreground/60'
                   }`}
                 >
@@ -591,7 +591,7 @@ export function PlacementFitDiagram() {
         {d.rows.map((r) => (
           <div key={r.size} className="flex items-center justify-between rounded-xl border border-border px-4 py-2 text-xs">
             <span className="font-mono font-semibold text-foreground">{r.size}</span>
-            <span className={r.placed === '—' ? 'text-muted-foreground' : 'font-semibold text-[#9A6E00] dark:text-[#F4BE0B]'}>
+            <span className={r.placed === '—' ? 'text-muted-foreground' : 'font-semibold text-[#5B21B6] dark:text-[#C4B5FD]'}>
               {r.placed}
             </span>
           </div>
@@ -624,7 +624,7 @@ export function BufferingDiagram({ activeStep }: { activeStep: number }) {
               transition={{ delay: i * 0.06 }}
               className={`h-11 w-14 rounded-xl border-2 flex items-center justify-center font-mono text-xs font-bold ${
                 i === 0
-                  ? 'border-[#F4BE0B] bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/20 dark:text-[#F4BE0B]'
+                  ? 'border-[#6624D4] bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#6624D4]'
                   : 'border-border bg-secondary text-muted-foreground'
               }`}
             >

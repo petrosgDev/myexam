@@ -106,6 +106,72 @@ router.post(
 );
 
 router.get(
+  '/:id/real-exams',
+  asyncHandler(async (req, res) => {
+    const courseId = String(req.params.id);
+    const course = await prisma.course.findFirst({
+      where: { id: courseId, userId: req.user!.id },
+      select: { id: true, title: true },
+    });
+    if (!course) throw NotFound('Course not found');
+
+    const questions = await prisma.question.findMany({
+      where: {
+        userId: req.user!.id,
+        courseId,
+        tags: { has: 'real-exam' },
+      },
+      include: {
+        options: { orderBy: { orderIndex: 'asc' } },
+        hints: { orderBy: { level: 'asc' } },
+      },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    });
+
+    const paperMap = new Map<
+      string,
+      {
+        slug: string;
+        title: string;
+        shortLabel: string;
+        subtitle?: string;
+        sourceImages: string[];
+        order: number;
+        questions: typeof questions;
+      }
+    >();
+
+    for (const q of questions) {
+      const meta = (q.explanationMetaJson ?? {}) as Record<string, unknown>;
+      const slug = typeof meta.examPaper === 'string' ? meta.examPaper : 'general';
+      const title = typeof meta.paperTitle === 'string' ? meta.paperTitle : 'Real Exam Paper';
+      const shortLabel = typeof meta.shortLabel === 'string' ? meta.shortLabel : title;
+      const subtitle = typeof meta.subtitle === 'string' ? meta.subtitle : undefined;
+      const order = typeof meta.paperOrder === 'number' ? meta.paperOrder : 99;
+      const sourceImages = Array.isArray(meta.sourceImages)
+        ? (meta.sourceImages.filter((x) => typeof x === 'string') as string[])
+        : [];
+
+      if (!paperMap.has(slug)) {
+        paperMap.set(slug, {
+          slug,
+          title,
+          shortLabel,
+          subtitle,
+          sourceImages,
+          order,
+          questions: [],
+        });
+      }
+      paperMap.get(slug)!.questions.push(q);
+    }
+
+    const papers = [...paperMap.values()].sort((a, b) => a.order - b.order);
+    res.json({ papers, totalQuestions: questions.length });
+  })
+);
+
+router.get(
   '/:id/practice-questions',
   asyncHandler(async (req, res) => {
     const chapterId =

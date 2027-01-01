@@ -420,7 +420,7 @@ export function ExamWorkspacePage() {
                 >
                   {idx + 1}
                   {marked && (
-                    <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-card" />
+                    <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#6624D4] ring-2 ring-card" />
                   )}
                 </button>
               );
@@ -437,7 +437,7 @@ export function ExamWorkspacePage() {
               <span>Unanswered ({unansweredCount})</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-amber-500" />
+              <span className="h-3 w-3 rounded-full bg-[#6624D4]" />
               <span>Marked for review ({markedCount})</span>
             </div>
           </div>
@@ -489,7 +489,7 @@ export function ExamWorkspacePage() {
                   size="icon-sm"
                   onClick={toggleDifficult}
                   title="Bookmark as difficult"
-                  className={currentQ.isSavedDifficult ? 'text-amber-500' : 'text-muted-foreground'}
+                  className={currentQ.isSavedDifficult ? 'text-[#6624D4]' : 'text-muted-foreground'}
                 >
                   <Bookmark className="h-4 w-4" fill={currentQ.isSavedDifficult ? 'currentColor' : 'none'} />
                 </Button>
@@ -650,7 +650,7 @@ export function ExamWorkspacePage() {
                     size="sm"
                     className={
                       currentQ.answer?.isMarkedForReview
-                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                        ? 'border-[#6624D4]/40 bg-[#6624D4]/10 text-[#5B21B6] dark:text-[#DDD6FE]'
                         : ''
                     }
                     onClick={() => {
@@ -774,8 +774,8 @@ export function ExamWorkspacePage() {
                 <p className="font-mono text-sm font-bold">{unansweredCount}</p>
                 <p className="text-[10px] text-muted-foreground">Left</p>
               </div>
-              <div className="rounded-lg bg-amber-500/10 py-2">
-                <p className="font-mono text-sm font-bold text-amber-700 dark:text-amber-400">
+              <div className="rounded-lg bg-[#6624D4]/10 py-2">
+                <p className="font-mono text-sm font-bold text-[#5B21B6] dark:text-[#C4B5FD]">
                   {markedCount}
                 </p>
                 <p className="text-[10px] text-muted-foreground">Flagged</p>
@@ -811,9 +811,9 @@ export function ExamWorkspacePage() {
                 {currentQ.unlockedHints.map((h) => (
                   <div
                     key={h.level}
-                    className="rounded-r-xl border-l-[3px] border-[#F4BE0B] bg-secondary/65 p-3 text-xs space-y-1"
+                    className="rounded-r-xl border-l-[3px] border-[#6624D4] bg-secondary/65 p-3 text-xs space-y-1"
                   >
-                    <p className="font-mono text-[10px] font-bold uppercase text-[#B8860B] dark:text-[#F4BE0B] flex items-center gap-1">
+                    <p className="font-mono text-[10px] font-bold uppercase text-[#6624D4] dark:text-[#C4B5FD] flex items-center gap-1">
                       <Sparkles className="h-3 w-3" /> Hint {h.level}
                     </p>
                     <p className="text-foreground/90 leading-relaxed">{h.content}</p>
@@ -860,7 +860,7 @@ export function ExamWorkspacePage() {
                 <p className="text-[10px]">Answered</p>
               </div>
               <div>
-                <p className="font-mono font-bold text-amber-600">{unansweredCount}</p>
+                <p className="font-mono font-bold text-[#6624D4]">{unansweredCount}</p>
                 <p className="text-[10px]">Unanswered</p>
               </div>
               <div>
@@ -869,7 +869,7 @@ export function ExamWorkspacePage() {
               </div>
             </div>
             {unansweredCount > 0 && (
-              <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
+              <p className="text-xs font-medium text-[#5B21B6] dark:text-[#C4B5FD]">
                 You still have {unansweredCount} unanswered question(s).
               </p>
             )}

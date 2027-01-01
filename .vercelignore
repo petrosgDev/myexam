@@ -1,0 +1,9 @@
+.pgdata
+.env
+.env.local
+server/.env
+node_modules
+*.log
+.git
+docker-compose.yml
+scripts/

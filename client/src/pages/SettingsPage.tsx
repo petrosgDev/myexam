@@ -54,7 +54,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
           Account & Configuration
         </p>
         <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">Settings</h1>

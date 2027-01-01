@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-const GOLD = '#F4BE0B';
+const VIOLET = '#6624D4';
 
 /* 1. Animated TCP 3-Way Handshake & Termination (Ch 6 Slides 7–8, 14–15) */
 export function TcpHandshakeDiagram({ activeStep }: { activeStep: number }) {
@@ -63,12 +63,12 @@ export function TcpHandshakeDiagram({ activeStep }: { activeStep: number }) {
               >
                 <div
                   className={`rounded-xl px-4 py-2 text-xs font-mono font-bold shrink-0 ${
-                    active ? 'bg-[#F4BE0B] text-[#111315] shadow-sm' : 'bg-card border border-border text-foreground'
+                    active ? 'bg-[#6624D4] text-white shadow-sm' : 'bg-card border border-border text-foreground'
                   }`}
                 >
                   {f.label}
                 </div>
-                <div className="flex-1 h-0.5 bg-gradient-to-r from-[#F4BE0B] to-border" />
+                <div className="flex-1 h-0.5 bg-gradient-to-r from-[#6624D4] to-border" />
                 <span className="text-xs font-mono text-muted-foreground shrink-0">{f.sub}</span>
               </motion.div>
             );
@@ -123,7 +123,7 @@ export function TcpVsUdpDiagram() {
           </button>
         ))}
       </div>
-      <p className="text-xs font-mono font-semibold text-[#B8860B] dark:text-[#F4BE0B]">{d.tag}</p>
+      <p className="text-xs font-mono font-semibold text-[#6624D4] dark:text-[#C4B5FD]">{d.tag}</p>
       <div className="grid gap-2">
         {d.points.map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-2.5 text-xs sm:text-sm">
@@ -135,7 +135,7 @@ export function TcpVsUdpDiagram() {
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <span className="text-[11px] font-bold uppercase text-muted-foreground">Used by:</span>
         {d.apps.map((a) => (
-          <span key={a} className="rounded-full bg-[#FFF6D6] dark:bg-[#F4BE0B]/20 px-3 py-1 font-mono text-xs font-bold text-[#9A6E00] dark:text-[#F4BE0B]">
+          <span key={a} className="rounded-full bg-[#F1ECFE] dark:bg-[#6624D4]/20 px-3 py-1 font-mono text-xs font-bold text-[#5B21B6] dark:text-[#C4B5FD]">
             {a}
           </span>
         ))}
@@ -172,11 +172,11 @@ export function EmailProtocolsDiagram() {
         <motion.div
           animate={{ x: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="rounded-full bg-[#F4BE0B] text-[#111315] px-4 py-1.5 text-xs font-bold"
+          className="rounded-full bg-[#6624D4] text-white px-4 py-1.5 text-xs font-bold"
         >
           SMTP · Port 25 →
         </motion.div>
-        <div className="rounded-xl border-2 border-[#F4BE0B] bg-card px-4 py-3 text-center">
+        <div className="rounded-xl border-2 border-[#6624D4] bg-card px-4 py-3 text-center">
           <p className="text-xs font-bold">Mail Server</p>
           <p className="text-[10px] font-mono text-muted-foreground">
             {recv === 'POP3' ? 'Deletes after fetch' : 'Keeps originals!'}
@@ -207,7 +207,7 @@ export function DnsHierarchyDiagram({ activeStep }: { activeStep: number }) {
     <div className="space-y-3 text-center">
       <svg viewBox="0 0 560 220" className="w-full max-w-2xl mx-auto h-auto">
         {/* Root */}
-        <circle cx="280" cy="24" r="10" fill={GOLD} />
+        <circle cx="280" cy="24" r="10" fill="#6624D4" />
         <text x="280" y="10" textAnchor="middle" className="fill-foreground text-[11px] font-bold">Registration Authority (Root)</text>
 
         {/* TLD level */}
@@ -220,7 +220,7 @@ export function DnsHierarchyDiagram({ activeStep }: { activeStep: number }) {
           ].map((n) => (
             <g key={n.label}>
               <line x1="280" y1="32" x2={n.x} y2="76" stroke="hsl(var(--foreground))" strokeOpacity="0.3" strokeWidth="1.8" />
-              <rect x={n.x - 42} y="78" width="84" height="28" rx="14" fill="hsl(var(--card))" stroke={n.label === '.com' ? GOLD : 'hsl(var(--border))'} strokeWidth={n.label === '.com' ? '2.2' : '1.5'} />
+              <rect x={n.x - 42} y="78" width="84" height="28" rx="14" fill="hsl(var(--card))" stroke={n.label === '.com' ? VIOLET : 'hsl(var(--border))'} strokeWidth={n.label === '.com' ? '2.2' : '1.5'} />
               <text x={n.x} y="96" textAnchor="middle" className="fill-foreground text-[11px] font-mono font-bold">{n.label}</text>
             </g>
           ))}
@@ -228,7 +228,7 @@ export function DnsHierarchyDiagram({ activeStep }: { activeStep: number }) {
 
         {/* Second level */}
         <motion.g animate={{ opacity: step >= 1 ? 1 : 0.2 }}>
-          <line x1="100" y1="106" x2="100" y2="136" stroke={GOLD} strokeWidth="2" />
+          <line x1="100" y1="106" x2="100" y2="136" stroke="#6624D4" strokeWidth="2" />
           <rect x="60" y="138" width="80" height="26" rx="13" fill="hsl(var(--primary))" />
           <text x="100" y="155" textAnchor="middle" fill="hsl(var(--primary-foreground))" className="text-[11px] font-mono font-bold">cisco</text>
           {[
@@ -246,8 +246,8 @@ export function DnsHierarchyDiagram({ activeStep }: { activeStep: number }) {
 
         {/* Host H1 -> FQDN */}
         <motion.g animate={{ opacity: step >= 2 ? 1 : 0.2 }}>
-          <line x1="100" y1="164" x2="100" y2="186" stroke={GOLD} strokeWidth="2.5" />
-          <rect x="34" y="186" width="132" height="28" rx="14" fill={GOLD} />
+          <line x1="100" y1="164" x2="100" y2="186" stroke="#6624D4" strokeWidth="2.5" />
+          <rect x="34" y="186" width="132" height="28" rx="14" fill="#6624D4" />
           <text x="100" y="204" textAnchor="middle" fill="#111315" className="text-[11px] font-mono font-extrabold">H1.cisco.com</text>
         </motion.g>
       </svg>
@@ -281,14 +281,14 @@ export function DhcpDoraDiagram({ activeStep }: { activeStep: number }) {
             initial={false}
             animate={{ opacity: done ? 1 : 0.3, scale: active ? 1.03 : 1 }}
             className={`rounded-2xl border p-4 space-y-1.5 transition-colors ${
-              active ? 'border-[#F4BE0B] bg-[#FFFBEF] dark:bg-[#F4BE0B]/15' : 'border-border bg-card'
+              active ? 'border-[#6624D4] bg-[#F4F0FD] dark:bg-[#6624D4]/15' : 'border-border bg-card'
             }`}
           >
-            <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-extrabold ${active ? 'bg-[#F4BE0B] text-[#111315]' : 'bg-primary text-primary-foreground'}`}>
+            <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-extrabold ${active ? 'bg-[#6624D4] text-white' : 'bg-primary text-primary-foreground'}`}>
               {s.key}
             </span>
             <p className="font-display text-sm font-bold text-foreground">{s.name}</p>
-            <p className="text-[10px] font-mono text-[#B8860B] dark:text-[#F4BE0B] font-semibold">{s.dir}</p>
+            <p className="text-[10px] font-mono text-[#6624D4] dark:text-[#C4B5FD] font-semibold">{s.dir}</p>
             <p className="text-xs text-muted-foreground">{s.msg}</p>
           </motion.div>
         );
@@ -321,7 +321,7 @@ export function PpdiooCycleDiagram({ activeStep }: { activeStep: number }) {
               animate={{ scale: active ? 1.04 : 1, opacity: reached ? 1 : 0.45 }}
               className={`rounded-2xl border p-3.5 text-center transition-colors ${
                 active
-                  ? 'border-[#F4BE0B] bg-[#F4BE0B] text-[#111315] shadow-sm'
+                  ? 'border-[#6624D4] bg-[#6624D4] text-white shadow-sm'
                   : reached
                     ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border bg-card text-muted-foreground'
@@ -333,7 +333,7 @@ export function PpdiooCycleDiagram({ activeStep }: { activeStep: number }) {
           );
         })}
       </div>
-      <div className="rounded-xl border border-border bg-secondary/30 border-l-4 border-l-[#F4BE0B] px-5 py-4 text-sm text-foreground">
+      <div className="rounded-xl border border-border bg-secondary/30 border-l-4 border-l-[#6624D4] px-5 py-4 text-sm text-foreground">
         <strong>{phases[idx].name} Phase:</strong> <span className="text-muted-foreground">{phases[idx].desc}</span>
       </div>
     </div>
@@ -382,7 +382,7 @@ export function HierarchicalDesignDiagram({ activeStep }: { activeStep: number }
               onClick={() => setLayer(l.id)}
               className={`${l.w} rounded-2xl border-2 px-4 py-3 text-center transition-all ${
                 active
-                  ? 'border-[#F4BE0B] bg-[#F4BE0B] text-[#111315] shadow-sm scale-[1.03]'
+                  ? 'border-[#6624D4] bg-[#6624D4] text-white shadow-sm scale-[1.03]'
                   : 'border-border bg-card text-foreground hover:border-foreground/30'
               }`}
             >
@@ -393,7 +393,7 @@ export function HierarchicalDesignDiagram({ activeStep }: { activeStep: number }
         })}
       </div>
 
-      <div className="flex-1 rounded-2xl border border-border bg-secondary/25 border-l-4 border-l-[#F4BE0B] p-5 space-y-2.5 w-full">
+      <div className="flex-1 rounded-2xl border border-border bg-secondary/25 border-l-4 border-l-[#6624D4] p-5 space-y-2.5 w-full">
         <p className="font-display text-lg font-bold text-foreground">{info.title}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{info.desc}</p>
         <div className="grid sm:grid-cols-2 gap-2 pt-1 text-xs">

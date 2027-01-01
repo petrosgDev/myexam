@@ -1,3 +1,5 @@
+import { cacheGet, cacheSet } from '@/lib/offlineCache';
+
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
@@ -12,18 +14,45 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const method = (init.method || 'GET').toUpperCase();
+  const isGet = method === 'GET';
   const isFormData = init.body instanceof FormData;
   const headers: HeadersInit = isFormData
     ? { ...(init.headers || {}) }
     : { 'Content-Type': 'application/json', ...(init.headers || {}) };
 
-  const res = await fetch(`/api${path}`, {
-    ...init,
-    credentials: 'include',
-    headers,
-  });
+  // If browser is explicitly offline, serve cached GET snapshot immediately
+  if (isGet && typeof navigator !== 'undefined' && !navigator.onLine) {
+    const cached = await cacheGet<T>(path);
+    if (cached !== null) return cached;
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      ...init,
+      credentials: 'include',
+      headers,
+    });
+  } catch {
+    // Network unreachable — fall back to IndexedDB offline cache for GETs
+    if (isGet) {
+      const cached = await cacheGet<T>(path);
+      if (cached !== null) return cached;
+    }
+    throw new ApiError(
+      'You are offline and this item is not saved locally yet.',
+      0,
+      'OFFLINE'
+    );
+  }
 
   if (!res.ok) {
+    // Also check offline cache if server returned a gateway/offline error (502/503/504)
+    if (isGet && (res.status === 502 || res.status === 503 || res.status === 504)) {
+      const cached = await cacheGet<T>(path);
+      if (cached !== null) return cached;
+    }
     let payload: { error?: { message?: string; code?: string; details?: unknown } } | null = null;
     try {
       payload = await res.json();
@@ -39,7 +68,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   if (res.status === 204) return undefined as T;
-  return res.json() as Promise<T>;
+  const data = (await res.json()) as T;
+
+  // Persist GET snapshots for seamless offline use (skip ephemeral auth checks? No, AuthContext manages user cache)
+  if (isGet && !path.startsWith('/auth/')) {
+    void cacheSet(path, data);
+  }
+
+  return data;
 }
 
 export const api = {

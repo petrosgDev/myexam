@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeftRight, ArrowRight, Radio, Server, ShieldCheck, Users } from 'lucide-react';
 
-const GOLD = '#F4BE0B';
+const VIOLET = '#6624D4';
 
 /* 1. Transmission Modes (Ch 1): Simplex, Half-Duplex, Full-Duplex */
 export function TransmissionModesDiagram({ activeStep }: { activeStep: number }) {
@@ -67,7 +67,7 @@ export function TransmissionModesDiagram({ activeStep }: { activeStep: number })
               <div className="w-full h-1 rounded-full bg-border" />
               <motion.div
                 className="absolute h-3 w-3 rounded-full"
-                style={{ backgroundColor: GOLD }}
+                style={{ backgroundColor: "#6624D4" }}
                 animate={{ left: ['2%', '94%'] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               />
@@ -80,7 +80,7 @@ export function TransmissionModesDiagram({ activeStep }: { activeStep: number })
                 <div className="w-full h-0.5 bg-border" />
                 <motion.div
                   className="absolute h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: GOLD }}
+                  style={{ backgroundColor: "#6624D4" }}
                   animate={{ left: ['2%', '94%'], opacity: [1, 1, 0, 0] }}
                   transition={{ duration: 2.8, repeat: Infinity, times: [0, 0.45, 0.5, 1] }}
                 />
@@ -100,10 +100,10 @@ export function TransmissionModesDiagram({ activeStep }: { activeStep: number })
           {idx === 2 && (
             <div className="w-full space-y-2">
               <div className="relative h-4 flex items-center">
-                <div className="w-full h-0.5 bg-[#F4BE0B]/60" />
+                <div className="w-full h-0.5 bg-[#6624D4]/60" />
                 <motion.div
                   className="absolute h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: GOLD }}
+                  style={{ backgroundColor: "#6624D4" }}
                   animate={{ left: ['2%', '94%'] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
                 />
@@ -129,7 +129,7 @@ export function TransmissionModesDiagram({ activeStep }: { activeStep: number })
         </div>
       </div>
 
-      <div className="rounded-lg border border-[#F4BE0B]/50 bg-[#FFF9E6] dark:bg-[#F4BE0B]/10 px-4 py-2.5 text-xs sm:text-sm">
+      <div className="rounded-lg border border-[#6624D4]/50 bg-[#F4F0FD] dark:bg-[#6624D4]/10 px-4 py-2.5 text-xs sm:text-sm">
         <strong className="text-foreground">{m.label}:</strong>{' '}
         <span className="text-muted-foreground">{m.sub} · </span>
         <span className="font-semibold text-foreground">{m.ex}</span>
@@ -186,10 +186,10 @@ export function ImpairmentsDiagram({ activeStep }: { activeStep: number }) {
       <div className="rounded-xl border border-border bg-secondary/30 p-4 space-y-2">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground">
-            <Radio className="h-3.5 w-3.5 text-[#D4A000]" />
+            <Radio className="h-3.5 w-3.5 text-[#6624D4]" />
             {current.title}
           </span>
-          <span className="rounded-md bg-[#FFF3C4] dark:bg-[#F4BE0B]/20 px-2 py-0.5 text-[11px] font-bold text-[#8A6500] dark:text-[#F4BE0B]">
+          <span className="rounded-md bg-[#F1ECFE] dark:bg-[#6624D4]/20 px-2 py-0.5 text-[11px] font-bold text-[#5B21B6] dark:text-[#C4B5FD]">
             {current.badge}
           </span>
         </div>
@@ -199,7 +199,7 @@ export function ImpairmentsDiagram({ activeStep }: { activeStep: number }) {
             key={current.title}
             d={current.path}
             fill="none"
-            stroke={GOLD}
+            stroke="#6624D4"
             strokeWidth="3"
             strokeLinecap="round"
             initial={{ opacity: 0.2, x: -8 }}
@@ -261,7 +261,7 @@ export function OsiTcpMapperDiagram({ activeStep }: { activeStep: number }) {
               onClick={() => setPicked(i)}
               className={`w-full grid grid-cols-[1.2fr_1fr_0.9fr] gap-2 items-center rounded-xl border px-3 py-2 text-left transition-all ${
                 active
-                  ? 'border-[#F4BE0B] bg-[#FFF9E6] dark:bg-[#F4BE0B]/15 shadow-xs'
+                  ? 'border-[#6624D4] bg-[#F1ECFE] dark:bg-[#6624D4]/20 shadow-xs'
                   : 'border-border bg-card hover:bg-secondary/50'
               }`}
             >
@@ -270,7 +270,7 @@ export function OsiTcpMapperDiagram({ activeStep }: { activeStep: number }) {
                   <span key={l} className="text-xs font-semibold text-foreground">{l}</span>
                 ))}
               </div>
-              <div className="text-xs font-bold text-[#9A6E00] dark:text-[#F4BE0B]">{g.tcp}</div>
+              <div className="text-xs font-bold text-[#5B21B6] dark:text-[#C4B5FD]">{g.tcp}</div>
               <div className="text-[11px] font-mono text-muted-foreground">{g.pdu}</div>
             </button>
           );
@@ -340,11 +340,11 @@ export function WorkgroupDomainDiagram({ activeStep }: { activeStep: number }) {
           key="dom"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-[#F4BE0B]/60 bg-[#FFF9E6]/60 dark:bg-[#F4BE0B]/10 p-4 space-y-3"
+          className="rounded-xl border border-[#6624D4]/60 bg-[#F4F0FD]/80 dark:bg-[#6624D4]/12 p-4 space-y-3"
         >
           <div className="flex flex-col items-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded-lg border-2 border-[#F4BE0B] bg-card px-4 py-2 text-xs font-bold text-foreground shadow-xs">
-              <ShieldCheck className="h-4 w-4 text-[#C28F00]" /> Domain Controller (DC) · Active Directory (AD) · DNS
+            <div className="inline-flex items-center gap-2 rounded-lg border-2 border-[#6624D4] bg-card px-4 py-2 text-xs font-bold text-foreground shadow-xs">
+              <ShieldCheck className="h-4 w-4 text-[#6624D4]" /> Domain Controller (DC) · Active Directory (AD) · DNS
             </div>
             <div className="grid grid-cols-3 gap-3 w-full">
               {['Authentication & Authz', 'GPO Enforcement', 'Single Sign-On (SSO)'].map((f) => (

@@ -106,7 +106,7 @@ export function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
           Data-Driven Insights
         </p>
         <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">Analytics & Progress</h1>
@@ -191,7 +191,7 @@ export function AnalyticsPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11, fill: axisColor }} axisLine={false} tickLine={false} />
                 <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: axisColor }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Line type="monotone" dataKey="score" stroke={theme === 'dark' ? '#f4be0b' : '#111315'} strokeWidth={2.5} dot={{ r: 4, fill: '#F4BE0B', stroke: theme === 'dark' ? '#f4be0b' : '#111315' }} />
+                <Line type="monotone" dataKey="score" stroke={theme === 'dark' ? '#A78BFA' : '#141522'} strokeWidth={2.5} dot={{ r: 4, fill: '#6624D4', stroke: theme === 'dark' ? '#A78BFA' : '#141522' }} />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -257,7 +257,7 @@ export function AnalyticsPage() {
                   <span className="truncate font-medium">{t.topic}</span>
                   <span className="font-mono font-semibold">{t.accuracy}%</span>
                 </div>
-                <Progress value={t.accuracy} indicatorClassName={t.accuracy < 50 ? 'bg-rose-500' : 'bg-amber-500'} />
+                <Progress value={t.accuracy} indicatorClassName={t.accuracy < 50 ? 'bg-rose-500' : 'bg-[#6624D4]'} />
               </div>
             ))}
           </CardContent>

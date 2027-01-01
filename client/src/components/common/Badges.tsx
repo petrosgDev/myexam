@@ -16,7 +16,7 @@ export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
     difficulty === 'EASY'
       ? 'bg-secondary text-emerald-700 dark:text-emerald-400 border-transparent'
       : difficulty === 'MEDIUM'
-        ? 'bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B] border-transparent'
+        ? 'bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD] border-transparent'
         : 'bg-primary text-primary-foreground border-transparent';
   const label = difficulty.charAt(0) + difficulty.slice(1).toLowerCase();
   return <Badge className={`rounded-full px-2.5 ${styles}`}>{label}</Badge>;
@@ -35,7 +35,7 @@ export function ModeBadge({ mode }: { mode: ExamMode }) {
     mode === 'EXAM_SIMULATION'
       ? 'bg-primary text-primary-foreground border-transparent'
       : mode === 'LEARNING'
-        ? 'bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B] border-transparent'
+        ? 'bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD] border-transparent'
         : mode === 'WEAKNESS'
           ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-transparent'
           : 'bg-secondary text-foreground border-transparent';
@@ -70,7 +70,7 @@ export function ProvenanceBadge({ provenance }: { provenance: AnswerProvenance }
   if (provenance === 'AI_GENERATED_UNVERIFIED') {
     return (
       <Badge
-        className="rounded-full px-2.5 border-transparent bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B]"
+        className="rounded-full px-2.5 border-transparent bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD]"
         title="AI-generated answer that requires human verification"
       >
         <Sparkles className="h-3 w-3" /> Needs Verify
@@ -112,7 +112,7 @@ export function EmptyState({
 export function LoadingScreen({ label = 'Loading...' }: { label?: string }) {
   return (
     <div className="flex min-h-[260px] flex-col items-center justify-center gap-2 text-muted-foreground">
-      <Loader2 className="h-5 w-5 animate-spin text-[#E5B000]" />
+      <Loader2 className="h-5 w-5 animate-spin text-[#6624D4]" />
       <p className="text-xs">{label}</p>
     </div>
   );
@@ -153,12 +153,12 @@ export function StatusNotice({
       className={
         tone === 'success'
           ? 'flex items-start gap-2.5 rounded-xl border-l-[3px] border-emerald-500 bg-secondary/70 px-4 py-3 text-xs text-foreground'
-          : 'flex items-start gap-2.5 rounded-xl border-l-[3px] border-[#F4BE0B] bg-secondary/70 px-4 py-3 text-xs text-foreground'
+          : 'flex items-start gap-2.5 rounded-xl border-l-[3px] border-[#6624D4] bg-secondary/70 px-4 py-3 text-xs text-foreground'
       }
     >
       <Icon
         className={`h-4 w-4 shrink-0 mt-0.5 ${
-          tone === 'success' ? 'text-emerald-600' : 'text-[#C68E00] dark:text-[#F4BE0B]'
+          tone === 'success' ? 'text-emerald-600' : 'text-[#6624D4] dark:text-[#C4B5FD]'
         }`}
       />
       <div className="leading-relaxed">{children}</div>

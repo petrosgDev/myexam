@@ -375,7 +375,7 @@ export function QuestionBankPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
             Question Repository · {total} Total
           </p>
           <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">Question Bank</h1>
@@ -521,7 +521,7 @@ export function QuestionBankPage() {
                     size="icon-sm"
                     title={q.isSavedDifficult ? 'Remove from difficult' : 'Save as difficult'}
                     onClick={() => toggleDifficult(q)}
-                    className={q.isSavedDifficult ? 'text-amber-500' : 'text-muted-foreground'}
+                    className={q.isSavedDifficult ? 'text-[#6624D4]' : 'text-muted-foreground'}
                   >
                     <Bookmark className="h-4 w-4" fill={q.isSavedDifficult ? 'currentColor' : 'none'} />
                   </Button>

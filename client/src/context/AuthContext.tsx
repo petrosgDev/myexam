@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
+import { cacheClear, getCachedUser, setCachedUser } from '@/lib/offlineCache';
 import type { User } from '@/types';
 
 interface AuthContextValue {
@@ -21,8 +22,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const data = await api.get<{ user: User }>('/auth/me');
       setUser(data.user);
-    } catch {
-      setUser(null);
+      setCachedUser(data.user);
+    } catch (err) {
+      // Keep cached user signed in when offline so saved study decks remain accessible!
+      const isOfflineErr =
+        (err instanceof ApiError && (err.status === 0 || err.status >= 502)) ||
+        (typeof navigator !== 'undefined' && !navigator.onLine);
+      if (isOfflineErr) {
+        const cached = getCachedUser<User>();
+        setUser(cached);
+      } else {
+        setUser(null);
+        setCachedUser(null);
+      }
     } finally {
       setLoading(false);
     }
@@ -35,16 +47,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     const data = await api.post<{ user: User }>('/auth/login', { email, password });
     setUser(data.user);
+    setCachedUser(data.user);
   };
 
   const register = async (name: string, email: string, password: string) => {
     const data = await api.post<{ user: User }>('/auth/register', { name, email, password });
     setUser(data.user);
+    setCachedUser(data.user);
   };
 
   const logout = async () => {
-    await api.post('/auth/logout');
+    await api.post('/auth/logout').catch(() => {});
     setUser(null);
+    await cacheClear();
   };
 
   return (

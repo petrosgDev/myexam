@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { prisma } from '../lib/prisma.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validateBody } from '../middleware/validate.js';
 import { asyncHandler } from '../middleware/errorHandler.js';
@@ -146,6 +147,50 @@ router.post(
   asyncHandler(async (req, res) => {
     const result = await questionService.toggleSavedDifficult(req.user!.id, String(req.params.id));
     res.json(result);
+  })
+);
+
+router.post(
+  '/:id/what-if',
+  validateBody(z.object({ selectedOption: z.string().min(1).max(200) })),
+  asyncHandler(async (req, res) => {
+    const q = await prisma.question.findFirst({
+      where: { id: String(req.params.id), userId: req.user!.id },
+      include: { options: true },
+    });
+    if (!q) {
+      res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Question not found.' } });
+      return;
+    }
+
+    const selected = String(req.body.selectedOption).trim();
+    const meta = (q.explanationMetaJson ?? {}) as Record<string, unknown>;
+    const whatIfMap =
+      meta.whatIf && typeof meta.whatIf === 'object'
+        ? (meta.whatIf as Record<string, string>)
+        : {};
+
+    const curated = whatIfMap[selected] || whatIfMap[selected.toUpperCase()];
+    if (curated) {
+      res.json({ whatIf: curated, source: 'curated', selectedOption: selected });
+      return;
+    }
+
+    const chosenOpt = q.options.find(
+      (o) => o.label.toLowerCase() === selected.toLowerCase()
+    );
+    const chosenText = chosenOpt ? `${chosenOpt.label} (${chosenOpt.text})` : selected;
+    const correctOpt = q.options.find((o) => o.isCorrect);
+    const correctText = correctOpt
+      ? `${correctOpt.label} (${correctOpt.text})`
+      : q.correctAnswer || 'the correct answer';
+
+    const fallback =
+      q.questionType === 'TRUE_FALSE'
+        ? `"${selected}" would be correct if the statement were reversed to describe the opposite condition instead of what makes "${correctText}" accurate.${q.explanation ? ` Key fact: ${q.explanation}` : ''}`
+        : `"${chosenText}" would be the correct answer if the question specifically asked for the concept/role associated with "${chosenOpt?.text || selected}" rather than what defines "${correctText}".${q.explanation ? ` Remember: ${q.explanation}` : ''}`;
+
+    res.json({ whatIf: fallback, source: 'fallback', selectedOption: selected });
   })
 );
 

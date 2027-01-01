@@ -217,7 +217,7 @@ export function GenerateQuestionsModal({
                     onClick={() => toggleType(t)}
                     className={`rounded-full px-3.5 py-1 text-xs font-semibold border transition-all ${
                       on
-                        ? 'border-[#F4BE0B] bg-[#F4BE0B] text-[#111315]'
+                        ? 'border-[#6624D4] bg-[#6624D4] text-white'
                         : 'border-border bg-card text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -234,7 +234,7 @@ export function GenerateQuestionsModal({
                 type="checkbox"
                 checked={useChapterNotes}
                 onChange={(e) => setUseChapterNotes(e.target.checked)}
-                className="rounded border-border accent-[#F4BE0B]"
+                className="rounded border-border accent-[#6624D4]"
               />
               Use this chapter&apos;s study notes as reference (matches exact lecture wording)
             </label>
@@ -278,7 +278,7 @@ export function GenerateQuestionsModal({
                     key={i}
                     onClick={() => setSelected((prev) => ({ ...prev, [i]: !prev[i] }))}
                     className={`cursor-pointer rounded-xl border p-3.5 text-sm transition-all ${
-                      isOn ? 'border-[#F4BE0B] bg-[#FFFBEF] dark:bg-[#F4BE0B]/10' : 'border-border bg-card opacity-60'
+                      isOn ? 'border-[#6624D4] bg-[#F4F0FD] dark:bg-[#6624D4]/12' : 'border-border bg-card opacity-60'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">

@@ -7,13 +7,16 @@ import {
   Eye,
   EyeOff,
   Flag,
+  HelpCircle,
   Lightbulb,
   Maximize2,
   Minimize2,
   RotateCcw,
+  Sparkles,
   Trophy,
   XCircle,
 } from 'lucide-react';
+import { api } from '@/lib/api';
 import { Badge, Button, Card, Input, Progress, Textarea } from '@/components/ui/primitives';
 import { DifficultyBadge, QuestionTypeBadge } from '@/components/common/Badges';
 import { QUESTION_TYPE_LABELS } from '@/lib/utils';
@@ -27,6 +30,7 @@ interface LocalState {
   checked?: boolean;
   isCorrect?: boolean;
   flagged?: boolean;
+  whatIfOpenFor?: string | null;
 }
 
 function evaluateAnswer(q: Question, state: LocalState): boolean | null {
@@ -60,6 +64,45 @@ export function ExamPracticePlayer({
   const [states, setStates] = useState<Record<string, LocalState>>({});
   const [finished, setFinished] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [whatIfCache, setWhatIfCache] = useState<Record<string, string>>({});
+  const [whatIfLoading, setWhatIfLoading] = useState(false);
+
+  const handleOpenWhatIf = async (q: Question, wrongKey: string) => {
+    const cacheKey = `${q.id}:${wrongKey}`;
+    if (st.whatIfOpenFor === wrongKey) {
+      patchState(q.id, { whatIfOpenFor: null });
+      return;
+    }
+    patchState(q.id, { whatIfOpenFor: wrongKey });
+
+    // 1. Check curated offline metadata first (instant & works 100% offline!)
+    const meta = (q.explanationMetaJson ?? {}) as { whatIf?: Record<string, string> };
+    const curated = meta?.whatIf?.[wrongKey] || meta?.whatIf?.[wrongKey.toUpperCase()];
+    if (curated) {
+      setWhatIfCache((prev) => ({ ...prev, [cacheKey]: curated }));
+      return;
+    }
+    if (whatIfCache[cacheKey]) return;
+
+    // 2. Fallback to backend endpoint
+    setWhatIfLoading(true);
+    try {
+      const res = await api.post<{ whatIf: string }>(`/questions/${q.id}/what-if`, {
+        selectedOption: wrongKey,
+      });
+      setWhatIfCache((prev) => ({ ...prev, [cacheKey]: res.whatIf }));
+    } catch {
+      const chosenOpt = q.options.find((o) => o.label === wrongKey);
+      const correctOpt = q.options.find((o) => o.isCorrect);
+      const text =
+        q.questionType === 'TRUE_FALSE'
+          ? `"${wrongKey}" would be correct if the statement were flipped to describe the opposite condition instead of what makes "${q.correctAnswer}" true.`
+          : `"${chosenOpt?.text || wrongKey}" would be the correct answer if the question asked about that concept instead of what defines "${correctOpt?.text || q.correctAnswer}".`;
+      setWhatIfCache((prev) => ({ ...prev, [cacheKey]: text }));
+    } finally {
+      setWhatIfLoading(false);
+    }
+  };
 
   const toggleFullscreen = () => {
     setIsFullscreen((prev) => {
@@ -160,7 +203,7 @@ export function ExamPracticePlayer({
     const acc = scored > 0 ? Math.round((correctCount / scored) * 100) : 0;
     return (
       <Card className="mx-auto max-w-lg p-10 text-center space-y-6">
-        <Trophy className="h-8 w-8 mx-auto text-[#E5B000]" />
+        <Trophy className="h-8 w-8 mx-auto text-[#6624D4]" />
         <div className="space-y-1">
           <h2 className="font-display text-3xl font-extrabold">{acc}% Accuracy</h2>
           <p className="text-xs text-muted-foreground">{chapterTitle}</p>
@@ -276,7 +319,7 @@ export function ExamPracticePlayer({
         <Progress
           value={progressPct}
           className={isFullscreen ? 'h-2.5' : 'h-2'}
-          indicatorClassName="bg-[#F4BE0B]"
+          indicatorClassName="bg-[#6624D4]"
         />
       </div>
 
@@ -299,7 +342,7 @@ export function ExamPracticePlayer({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`font-mono font-bold uppercase tracking-wider text-[#B8860B] dark:text-[#F4BE0B] ${
+                className={`font-mono font-bold uppercase tracking-wider text-[#6624D4] dark:text-[#C4B5FD] ${
                   isFullscreen ? 'text-sm' : 'text-xs'
                 }`}
               >
@@ -316,7 +359,7 @@ export function ExamPracticePlayer({
               onClick={() => patchState(current.id, { flagged: !st.flagged })}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 st.flagged
-                  ? 'border-[#F4BE0B] bg-[#FFF6D6] text-[#9A6E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B]'
+                  ? 'border-[#6624D4] bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD]'
                   : 'border-border text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -389,7 +432,33 @@ export function ExamPracticePlayer({
                       </span>
                     </div>
                     {reveal && opt.isCorrect && <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0" />}
-                    {reveal && selected && !opt.isCorrect && <XCircle className="h-6 w-6 text-rose-600 shrink-0" />}
+                    {reveal && !opt.isCorrect && (
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleOpenWhatIf(current, opt.label);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation();
+                              e.preventDefault();
+                              void handleOpenWhatIf(current, opt.label);
+                            }
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-all ${
+                            st.whatIfOpenFor === opt.label
+                              ? 'border-[#6624D4] bg-[#6624D4] text-white'
+                              : 'border-[#6624D4]/30 bg-[#F1ECFE] text-[#5B21B6] dark:bg-[#6624D4]/20 dark:text-[#C4B5FD] hover:bg-[#6624D4] hover:text-white'
+                          }`}
+                        >
+                          <Sparkles className="h-3 w-3" /> What if?
+                        </span>
+                        {selected && <XCircle className="h-6 w-6 text-rose-600 shrink-0" />}
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -460,6 +529,29 @@ export function ExamPracticePlayer({
             </div>
           )}
 
+          {current.questionType === 'MATCHING' && Array.isArray(current.matchingPairsJson) && (
+            <div className="overflow-x-auto rounded-2xl border border-[#6624D4]/15 bg-card">
+              <table className={`w-full border-collapse ${isFullscreen ? 'text-[18px]' : 'text-[14px]'}`}>
+                <thead>
+                  <tr className="bg-[#6624D4] text-white text-left">
+                    <th className="py-2.5 px-4 font-bold uppercase text-[11px] tracking-wider">Column A (Term)</th>
+                    <th className="py-2.5 px-4 font-bold uppercase text-[11px] tracking-wider">Column B (Function / Match)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {(current.matchingPairsJson as Array<{ left: string; right: string }>).map((pair, pi) => (
+                    <tr key={pi} className={pi % 2 === 1 ? 'bg-[#F4F0FD]/60 dark:bg-[#6624D4]/10' : ''}>
+                      <td className="py-2.5 px-4 font-semibold text-foreground">{pair.left}</td>
+                      <td className="py-2.5 px-4 text-muted-foreground">
+                        {st.answerRevealed ? pair.right : 'Click Answer to reveal match'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
           {current.questionType === 'SHORT_ANSWER' && (
             <Textarea
               value={st.text || ''}
@@ -485,7 +577,7 @@ export function ExamPracticePlayer({
                   })
                 }
               >
-                <Lightbulb className="h-4 w-4 text-[#D49B00]" />
+                <Lightbulb className="h-4 w-4 text-[#6624D4] dark:text-[#C4B5FD]" />
                 {st.hintLevel === 0 ? 'Hint' : st.hintLevel < totalHints ? `Hint ${st.hintLevel}/${totalHints}` : 'Hide Hint'}
               </Button>
 
@@ -540,13 +632,13 @@ export function ExamPracticePlayer({
 
           {shownHints.length > 0 && (
             <div
-              className={`space-y-2 border-l-4 border-[#F4BE0B] pl-5 py-1.5 text-muted-foreground ${
+              className={`space-y-2 border-l-4 border-[#6624D4] pl-5 py-1.5 text-muted-foreground ${
                 isFullscreen ? 'text-[19px] sm:text-[21px]' : 'text-[15px]'
               }`}
             >
               {shownHints.map((h) => (
                 <p key={h.level}>
-                  <strong className="text-[#B8860B] dark:text-[#F4BE0B]">Hint {h.level}:</strong> {h.content}
+                  <strong className="text-[#6624D4] dark:text-[#C4B5FD]">Hint {h.level}:</strong> {h.content}
                 </p>
               ))}
             </div>
@@ -571,6 +663,39 @@ export function ExamPracticePlayer({
                 <p className={`font-mono text-muted-foreground pt-1 ${isFullscreen ? 'text-[17px]' : 'text-sm'}`}>
                   {calc.substitution} = <strong className="text-foreground">{calc.finalAnswer}</strong>
                 </p>
+              )}
+
+              {/* Dedicated What if? button for wrong answer (works for MCQ & True/False!) */}
+              {st.isCorrect === false &&
+                st.selectedLabel &&
+                (current.questionType === 'MCQ' || current.questionType === 'TRUE_FALSE') && (
+                  <div className="pt-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenWhatIf(current, st.selectedLabel!)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#6624D4]/30 bg-[#F1ECFE] dark:bg-[#6624D4]/20 px-3.5 py-1.5 text-xs font-bold text-[#5B21B6] dark:text-[#C4B5FD] hover:bg-[#6624D4] hover:text-white transition-colors"
+                    >
+                      <HelpCircle className="h-3.5 w-3.5" />
+                      {st.whatIfOpenFor === st.selectedLabel
+                        ? 'Hide What if?'
+                        : `What if "${st.selectedLabel}" were correct?`}
+                    </button>
+                  </div>
+                )}
+
+              {/* Expanded What if? Explanation Card */}
+              {st.whatIfOpenFor && (
+                <div className="mt-2 rounded-2xl border border-[#6624D4]/30 bg-[#F4F0FD] dark:bg-[#6624D4]/15 px-4 py-3 text-sm space-y-1">
+                  <p className="flex items-center gap-1.5 font-bold text-[#5B21B6] dark:text-[#C4B5FD]">
+                    <Sparkles className="h-4 w-4" />
+                    What if &ldquo;{st.whatIfOpenFor}&rdquo; were the right answer?
+                  </p>
+                  <p className="text-foreground/90 leading-relaxed">
+                    {whatIfLoading && !whatIfCache[`${current.id}:${st.whatIfOpenFor}`]
+                      ? 'Generating counterfactual scenario...'
+                      : whatIfCache[`${current.id}:${st.whatIfOpenFor}`]}
+                  </p>
+                </div>
               )}
             </div>
           )}

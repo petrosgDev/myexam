@@ -114,7 +114,7 @@ export function DashboardPage() {
       {/* Clean Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
             SE-file · Year {selectedYear} · Semester {selectedSem}
           </p>
           <h1 className="mt-1 font-display text-[32px] leading-tight font-extrabold tracking-tight text-foreground">
@@ -163,10 +163,10 @@ export function DashboardPage() {
               }`}
             >
               <div className="flex items-center justify-between gap-1">
-                <GraduationCap className={`h-4 w-4 ${active ? 'text-[#F4BE0B]' : 'text-muted-foreground'}`} />
+                <GraduationCap className={`h-4 w-4 ${active ? 'text-[#6624D4]' : 'text-muted-foreground'}`} />
                 <span
                   className={`font-mono text-[11px] font-semibold ${
-                    active ? 'text-[#F4BE0B]' : 'text-muted-foreground'
+                    active ? 'text-[#6624D4]' : 'text-muted-foreground'
                   }`}
                 >
                   {count}
@@ -193,14 +193,14 @@ export function DashboardPage() {
               onClick={() => switchSemester(sem)}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                 active
-                  ? 'bg-[#F4BE0B] text-[#111315] shadow-sm'
+                  ? 'bg-[#6624D4] text-white shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span>Semester {sem}</span>
               <span
                 className={`font-mono text-[10px] rounded-full px-1.5 py-0.5 ${
-                  active ? 'bg-[#111315]/10 text-[#111315]' : 'bg-secondary text-muted-foreground'
+                  active ? 'bg-white/20 text-white' : 'bg-secondary text-muted-foreground'
                 }`}
               >
                 {count}

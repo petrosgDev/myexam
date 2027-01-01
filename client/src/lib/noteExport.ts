@@ -3,14 +3,14 @@ import { jsPDF } from 'jspdf';
 import type { NoteSection, StudyNote } from '@/types';
 
 const PALETTE = {
-  bg: 'F8F9FA',
-  card: 'FFFFFF',
-  border: 'E5E7EB',
-  ink: '111315',
-  muted: '5F6672',
-  gold: 'F4BE0B',
-  goldDark: 'B8860B',
-  goldSoft: 'FFF9E6',
+  bg: 'ECE8F8',
+  card: 'F7F6FB',
+  border: 'DDD5F3',
+  ink: '141522',
+  muted: '52566E',
+  gold: '8B5CF6',
+  goldDark: '6624D4',
+  goldSoft: 'F1ECFE',
   white: 'FFFFFF',
 };
 
@@ -427,8 +427,36 @@ export async function exportNoteAsPptx(note: StudyNote, chapterTitle?: string): 
         line: { color: PALETTE.border, width: 1 },
       });
 
+      // Signature EchoTalk vertical Royal Violet right edge rail + Amber slide badge
+      s.addShape(pptx.ShapeType.rect, {
+        x: cardX + cardW - 0.56,
+        y: cardY,
+        w: 0.56,
+        h: cardH,
+        fill: { color: PALETTE.goldDark },
+      });
+      s.addShape(pptx.ShapeType.ellipse, {
+        x: cardX + cardW - 0.46,
+        y: cardY + cardH - 0.56,
+        w: 0.36,
+        h: 0.36,
+        fill: { color: PALETTE.gold },
+      });
+      s.addText(String(topicIdx + 1).padStart(2, '0'), {
+        x: cardX + cardW - 0.46,
+        y: cardY + cardH - 0.56,
+        w: 0.36,
+        h: 0.36,
+        fontSize: 9.5,
+        bold: true,
+        color: PALETTE.ink,
+        align: 'center',
+        valign: 'middle',
+        fontFace: 'Calibri',
+      });
+
       const contentX = cardX + 0.62;
-      const contentW = cardW - 1.24;
+      const contentW = cardW - 1.56;
       let curY = cardY + 0.52;
 
       // Eyebrow badge
@@ -668,8 +696,8 @@ export async function exportNoteAsPptx(note: StudyNote, chapterTitle?: string): 
             options: {
               bold: true,
               fontSize: 10.5,
-              color: PALETTE.muted,
-              fill: { color: PALETTE.bg },
+              color: PALETTE.white,
+              fill: { color: PALETTE.goldDark },
               border: headerBorder,
               margin: [6, 9, 6, 9] as [number, number, number, number],
             },

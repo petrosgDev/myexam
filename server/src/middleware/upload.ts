@@ -5,7 +5,9 @@ import { v4 as uuidv4 } from 'uuid';
 import { env } from '../config/env.js';
 import { BadRequest } from '../lib/errors.js';
 
-const uploadDir = path.resolve(process.cwd(), env.UPLOAD_DIR);
+const uploadDir = process.env.VERCEL
+  ? path.join('/tmp', 'sefile-uploads')
+  : path.resolve(process.cwd(), env.UPLOAD_DIR);
 fs.mkdirSync(uploadDir, { recursive: true });
 
 export const ALLOWED_EXTENSIONS = new Set(['.pdf', '.docx', '.pptx', '.txt']);

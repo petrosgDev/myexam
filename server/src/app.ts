@@ -26,6 +26,7 @@ export function createApp() {
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
+  // Support both direct host and Vercel preview/production origins
   app.use(
     cors({
       origin: (origin, cb) => {
@@ -38,6 +39,7 @@ export function createApp() {
           'http://127.0.0.1:4000',
         ]);
         if (allowed.has(origin)) return cb(null, true);
+        if (process.env.VERCEL && origin.endsWith('.vercel.app')) return cb(null, true);
         return cb(null, env.NODE_ENV !== 'production');
       },
       credentials: true,
@@ -73,9 +75,9 @@ export function createApp() {
   app.use('/api/revision', revisionRoutes);
   app.use('/api/settings', settingsRoutes);
 
-  // Serve built frontend in production if present
+  // Serve built frontend in standalone production (Vercel serves client/dist via CDN)
   const clientDist = path.resolve(process.cwd(), '../client/dist');
-  if (env.NODE_ENV === 'production' && fs.existsSync(clientDist)) {
+  if (!process.env.VERCEL && env.NODE_ENV === 'production' && fs.existsSync(clientDist)) {
     app.use(express.static(clientDist));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api')) return next();

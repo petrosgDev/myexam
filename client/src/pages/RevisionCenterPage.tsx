@@ -175,7 +175,7 @@ export function RevisionCenterPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
             Active Recall & Spaced Repetition
           </p>
           <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">Revision Center</h1>

@@ -175,7 +175,7 @@ export function ExamCreatorPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
           Structured Test Builder
         </p>
         <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">Exam Creator</h1>
@@ -183,8 +183,8 @@ export function ExamCreatorPage() {
 
       {/* Resume in-progress attempts */}
       {inProgress.length > 0 && (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-4">
-          <p className="text-xs font-semibold mb-2.5 flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
+        <Card className="border-[#6624D4]/30 bg-[#6624D4]/5 p-4">
+          <p className="text-xs font-semibold mb-2.5 flex items-center gap-1.5 text-violet-800 dark:text-[#DDD6FE]">
             <Clock className="h-3.5 w-3.5" /> Resume In-Progress Examination(s)
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -383,14 +383,14 @@ export function ExamCreatorPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-amber-700 dark:text-amber-400">Medium Weight ({mediumPct}%)</Label>
+              <Label className="text-[#5B21B6] dark:text-[#C4B5FD]">Medium Weight ({mediumPct}%)</Label>
               <input
                 type="range"
                 min={0}
                 max={100}
                 value={mediumPct}
                 onChange={(e) => setMediumPct(Number(e.target.value))}
-                className="w-full accent-amber-500"
+                className="w-full accent-violet-500"
               />
             </div>
             <div className="space-y-1">

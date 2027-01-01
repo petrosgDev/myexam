@@ -203,7 +203,7 @@ export function CourseFilesPanel({
       {/* Viewer Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
         <div className="flex items-center gap-3 min-w-0">
-          <Badge className="rounded-full bg-[#F4BE0B] text-[#111315] border-transparent font-mono px-3">
+          <Badge className="rounded-full bg-[#6624D4] text-white border-transparent font-mono px-3">
             {getExtLabel(preview.originalName)}
           </Badge>
           <p className={`truncate font-display font-bold text-foreground ${isFullscreen ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'}`}>
@@ -281,7 +281,7 @@ export function CourseFilesPanel({
                 <Progress
                   value={Math.round(((slideIdx + 1) / preview.slides.length) * 100)}
                   className={isFullscreen ? 'h-2.5' : 'h-2'}
-                  indicatorClassName="bg-[#F4BE0B]"
+                  indicatorClassName="bg-[#6624D4]"
                 />
               </div>
 
@@ -294,7 +294,7 @@ export function CourseFilesPanel({
               >
                 <div className="flex-1 min-h-0 overflow-y-auto pr-1 flex flex-col justify-center gap-6">
                   <div>
-                    <p className={`font-bold uppercase tracking-[0.1em] text-[#B8860B] dark:text-[#F4BE0B] ${isFullscreen ? 'text-[13px]' : 'text-xs'}`}>
+                    <p className={`font-bold uppercase tracking-[0.1em] text-[#6624D4] dark:text-[#C4B5FD] ${isFullscreen ? 'text-[13px]' : 'text-xs'}`}>
                       Slide {preview.slides[slideIdx].number}
                     </p>
                     <h2
@@ -318,7 +318,7 @@ export function CourseFilesPanel({
                               : 'px-4 py-3 text-[15.5px] sm:text-[16.5px]'
                           }`}
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF6D6] dark:bg-[#F4BE0B]/20 font-mono text-xs font-bold text-[#9A6E00] dark:text-[#F4BE0B]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F1ECFE] dark:bg-[#6624D4]/20 font-mono text-xs font-bold text-[#5B21B6] dark:text-[#C4B5FD]">
                             {String(i + 1).padStart(2, '0')}
                           </span>
                           <span>{pt}</span>
@@ -451,7 +451,7 @@ export function CourseFilesPanel({
         className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-border bg-card px-6 py-5"
       >
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF6D6] text-[#C68E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1ECFE] text-[#6624D4] dark:bg-[#6624D4]/15 dark:text-[#6624D4]">
             <Upload className="h-5 w-5" />
           </div>
           <div>

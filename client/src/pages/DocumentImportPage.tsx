@@ -210,7 +210,7 @@ export function DocumentImportPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#B8860B] dark:text-[#F4BE0B]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6624D4] dark:text-[#C4B5FD]">
           PDF · DOCX · PPTX · TXT
         </p>
         <h1 className="mt-1 font-display text-[28px] font-extrabold tracking-tight">AI Document Importer</h1>
@@ -243,7 +243,7 @@ export function DocumentImportPage() {
             className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-dashed border-border bg-secondary/45 px-5 py-4"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF6D6] text-[#C68E00] dark:bg-[#F4BE0B]/15 dark:text-[#F4BE0B]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1ECFE] text-[#6624D4] dark:bg-[#6624D4]/15 dark:text-[#6624D4]">
                 <FileUp className="h-5 w-5" />
               </div>
               <div>
@@ -405,7 +405,7 @@ export function DocumentImportPage() {
                           : d.status === 'REJECTED'
                             ? 'opacity-55'
                             : d.needsVerification
-                              ? 'border-amber-500/40'
+                              ? 'border-[#6624D4]/40'
                               : ''
                       }`}
                     >

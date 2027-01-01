@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { BookOpen, ClipboardCheck, FolderOpen, Plus, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, FileCheck2, FolderOpen, Plus, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import {
@@ -43,9 +43,29 @@ export function CourseWorkspacePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [course, setCourse] = useState<Course | null>(null);
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
-  const parseTab = (raw: string | null): 'notes' | 'practice' | 'files' =>
-    raw === 'practice' ? 'practice' : raw === 'files' ? 'files' : 'notes';
-  const [tab, setTab] = useState<'notes' | 'practice' | 'files'>(parseTab(searchParams.get('tab')));
+  const parseTab = (raw: string | null): 'notes' | 'practice' | 'real-exams' | 'files' =>
+    raw === 'practice'
+      ? 'practice'
+      : raw === 'real-exams'
+        ? 'real-exams'
+        : raw === 'files'
+          ? 'files'
+          : 'notes';
+  const [tab, setTab] = useState<'notes' | 'practice' | 'real-exams' | 'files'>(
+    parseTab(searchParams.get('tab'))
+  );
+  const [realPapers, setRealPapers] = useState<
+    Array<{
+      slug: string;
+      title: string;
+      shortLabel: string;
+      subtitle?: string;
+      sourceImages: string[];
+      questions: Question[];
+    }>
+  >([]);
+  const [selectedPaperSlug, setSelectedPaperSlug] = useState<string | null>(null);
+  const [realLoading, setRealLoading] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [questionsLoading, setQuestionsLoading] = useState(false);
@@ -88,6 +108,30 @@ export function CourseWorkspacePage() {
   useEffect(() => {
     setTab(parseTab(searchParams.get('tab')));
     void loadCourse();
+    if (courseId) {
+      setRealLoading(true);
+      api
+        .get<{
+          papers: Array<{
+            slug: string;
+            title: string;
+            shortLabel: string;
+            subtitle?: string;
+            sourceImages: string[];
+            questions: Question[];
+          }>;
+        }>(`/courses/${courseId}/real-exams`)
+        .then((res) => {
+          setRealPapers(res.papers || []);
+          setSelectedPaperSlug((prev) =>
+            prev && res.papers?.some((p) => p.slug === prev)
+              ? prev
+              : res.papers?.[0]?.slug ?? null
+          );
+        })
+        .catch(() => setRealPapers([]))
+        .finally(() => setRealLoading(false));
+    }
   }, [courseId]);
 
   useEffect(() => {
@@ -116,7 +160,7 @@ export function CourseWorkspacePage() {
     };
   }, [courseId, selectedChapterId]);
 
-  const switchTab = (next: 'notes' | 'practice' | 'files') => {
+  const switchTab = (next: 'notes' | 'practice' | 'real-exams' | 'files') => {
     setTab(next);
     const p = new URLSearchParams(searchParams);
     p.set('tab', next);
@@ -172,11 +216,31 @@ export function CourseWorkspacePage() {
               onClick={() => switchTab('practice')}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 tab === 'practice'
-                  ? 'bg-[#F4BE0B] text-[#111315]'
+                  ? 'bg-[#6624D4] text-white'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <ClipboardCheck className="h-3.5 w-3.5" /> Practice
+            </button>
+            <button
+              type="button"
+              onClick={() => switchTab('real-exams')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                tab === 'real-exams'
+                  ? 'bg-[#6624D4] text-white'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <FileCheck2 className="h-3.5 w-3.5" /> Real Exams
+              {realPapers.length > 0 && (
+                <span
+                  className={`ml-0.5 rounded-full px-1.5 py-0.2 font-mono text-[10px] ${
+                    tab === 'real-exams' ? 'bg-white/20 text-white' : 'bg-secondary text-foreground/80'
+                  }`}
+                >
+                  {realPapers.length}
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -191,7 +255,7 @@ export function CourseWorkspacePage() {
               {(activeChapter?._count?.documents ?? 0) > 0 && (
                 <span
                   className={`ml-0.5 rounded-full px-1.5 py-0.2 font-mono text-[10px] ${
-                    tab === 'files' ? 'bg-[#F4BE0B] text-[#111315]' : 'bg-secondary text-foreground/80'
+                    tab === 'files' ? 'bg-[#6624D4] text-white' : 'bg-secondary text-foreground/80'
                   }`}
                 >
                   {activeChapter?._count?.documents}
@@ -206,7 +270,7 @@ export function CourseWorkspacePage() {
               className="rounded-full px-3.5"
               onClick={() => setGenOpen(true)}
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#C68E00] dark:text-[#F4BE0B]" /> Generate
+              <Sparkles className="h-3.5 w-3.5 text-[#6624D4] dark:text-[#C4B5FD]" /> Generate
             </Button>
           )}
           <Button
@@ -220,7 +284,78 @@ export function CourseWorkspacePage() {
         </div>
       </div>
 
-      {course.chapters.length === 0 ? (
+      {tab === 'real-exams' ? (
+        realLoading ? (
+          <LoadingScreen label="Loading real exam papers..." />
+        ) : realPapers.length === 0 ? (
+          <EmptyState
+            icon={FileCheck2}
+            title={`No real exam papers in ${course.title} yet`}
+            description="Past university exam papers will appear here separately from chapter notes."
+          />
+        ) : (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              {realPapers.map((p) => {
+                const active = p.slug === selectedPaperSlug;
+                return (
+                  <button
+                    key={p.slug}
+                    type="button"
+                    onClick={() => setSelectedPaperSlug(p.slug)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all border inline-flex items-center gap-2 ${
+                      active
+                        ? 'border-[#6624D4] bg-[#6624D4] text-white'
+                        : 'border-border bg-card text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <span>{p.shortLabel}</span>
+                    <span
+                      className={`font-mono text-[10px] rounded-full px-1.5 ${
+                        active ? 'bg-white/20 text-white' : 'bg-secondary text-foreground/75'
+                      }`}
+                    >
+                      {p.questions.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(() => {
+              const paper = realPapers.find((p) => p.slug === selectedPaperSlug) ?? realPapers[0];
+              if (!paper) return null;
+              return (
+                <div className="space-y-4">
+                  <div className="rounded-2xl border border-[#6624D4]/20 bg-[#F4F0FD]/70 dark:bg-[#6624D4]/12 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p className="font-bold text-foreground text-sm">{paper.title}</p>
+                      {paper.subtitle && <p className="text-muted-foreground mt-0.5">{paper.subtitle}</p>}
+                    </div>
+                    {paper.sourceImages.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {paper.sourceImages.map((img) => (
+                          <span
+                            key={img}
+                            className="rounded-full bg-card border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                          >
+                            {img}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <ExamPracticePlayer
+                    key={`real-${paper.slug}`}
+                    questions={paper.questions}
+                    chapterTitle={paper.title}
+                  />
+                </div>
+              );
+            })()}
+          </div>
+        )
+      ) : course.chapters.length === 0 ? (
         <EmptyState
           icon={BookOpen}
           title={`No chapters in ${course.title} yet`}

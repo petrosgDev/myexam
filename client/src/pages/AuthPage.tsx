@@ -49,7 +49,7 @@ export function AuthPage() {
             S
           </div>
           <span className="font-display text-base font-extrabold tracking-tight">
-            SE-file<span className="text-[#E5B000]">.</span>
+            SE-file<span className="text-[#6624D4]">.</span>
           </span>
         </div>
         <Button variant="ghost" size="icon-sm" onClick={toggleTheme} title="Toggle theme">
